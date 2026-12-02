@@ -6,12 +6,13 @@
     var q = new URLSearchParams(location.search).get('lang');
     if (q && supported.indexOf(q) > -1) return q;
     try {
-      var s = localStorage.getItem('zs-lang');
+      var s = localStorage.getItem('zs-lang-chosen');
       if (s && supported.indexOf(s) > -1) return s;
     } catch (e) {}
-    var n = (navigator.language || 'de').slice(0, 2).toLowerCase();
-    if (n === 'ua') n = 'uk';
-    return supported.indexOf(n) > -1 ? n : 'de';
+    // German browsers get German; everyone else starts in English
+    // (UA/RU visitors can switch with the language buttons).
+    var n = (navigator.language || 'en').slice(0, 2).toLowerCase();
+    return n === 'de' ? 'de' : 'en';
   }
 
   function apply(lang) {
@@ -35,11 +36,14 @@
     });
     var f = document.getElementById('f-lang');
     if (f) f.value = lang;
-    try { localStorage.setItem('zs-lang', lang); } catch (e) {}
   }
 
   document.querySelectorAll('.lang button').forEach(function (b) {
-    b.addEventListener('click', function () { apply(b.getAttribute('data-lang')); });
+    b.addEventListener('click', function () {
+      var l = b.getAttribute('data-lang');
+      try { localStorage.setItem('zs-lang-chosen', l); } catch (e) {}
+      apply(l);
+    });
   });
 
   apply(pickLang());
