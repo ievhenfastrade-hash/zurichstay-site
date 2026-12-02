@@ -14,131 +14,266 @@
 <title>ZurichStay – Möbliert wohnen in Zürich auf Zeit</title>
 <meta name="description" content="Serviced Apartments in Zürich ab 1 Woche bis mehrere Monate. Persönliche Vermittlung auf Deutsch, Englisch, Ukrainisch und Russisch.">
 <link rel="canonical" href="https://zurichstay.ch/">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="ZurichStay – Möbliert wohnen in Zürich auf Zeit">
 <meta property="og:description" content="Serviced Apartments in Zürich ab 1 Woche. Persönliche Vermittlung in 4 Sprachen.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zurichstay.ch/">
+<meta property="og:site_name" content="ZurichStay">
+<meta property="og:image" content="https://zurichstay.ch/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.className='js'</script>
+<link rel="preload" as="image" href="img/hero-900.webp" media="(max-width: 899px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-1920.webp" media="(min-width: 900px)" fetchpriority="high">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#14213d">
+<link rel="preload" href="fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="home">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></symbol>
+  <symbol id="i-kitchen" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 13a10 10 0 0 1 14 0"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M12 20h.01"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></symbol>
+  <symbol id="i-train" viewBox="0 0 24 24"><path d="M8 3.1V7a4 4 0 0 0 8 0V3.1"/><path d="m9 15-1-1"/><path d="m15 15 1-1"/><path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z"/><path d="m8 19-2 3"/><path d="m16 19 2 3"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><path d="M7.5 7.5h.01"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.7 8.9a1 1 0 0 1-.7 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.800 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.700a1.940 1.940 0 0 1-2.060 0L2 7"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.920v3a2 2 0 0 1-2.180 2 19.790 19.790 0 0 1-8.630-3.070 19.500 19.500 0 0 1-6-6 19.790 19.790 0 0 1-3.070-8.670A2 2 0 0 1 4.110 2h3a2 2 0 0 1 2 1.720 12.840 12.840 0 0 0 .7 2.810 2 2 0 0 1-.45 2.110L8.090 9.910a16 16 0 0 0 6 6l1.270-1.270a2 2 0 0 1 2.110-.45 12.840 12.840 0 0 0 2.810.7A2 2 0 0 1 22 16.920z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+</svg>
 <header class="top">
   <div class="wrap top-inner">
-    <a class="logo" href="#top"><span class="logo-mark">Z</span>ZurichStay</a>
-    <nav class="lang" aria-label="Language">
-      <button data-lang="de">DE</button><button data-lang="en">EN</button><button data-lang="uk">UA</button><button data-lang="ru">RU</button>
+    <a class="logo" href="#top" aria-label="ZurichStay"><span class="logo-mark">Z</span>ZurichStay</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#ablauf" data-i18n="nav.how">So funktioniert es</a>
+      <a href="#gegenden" data-i18n="nav.areas">Gegenden</a>
+      <a href="#faq" data-i18n="nav.faq">Fragen</a>
     </nav>
+    <div class="top-actions">
+      <nav class="lang" aria-label="Language">
+        <button type="button" data-lang="de" aria-label="Deutsch">DE</button><button type="button" data-lang="en" aria-label="English">EN</button><button type="button" data-lang="uk" aria-label="Українська">UA</button><button type="button" data-lang="ru" aria-label="Русский">RU</button>
+      </nav>
+      <a class="top-wa" href="https://wa.me/41798850239" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ico fill" aria-hidden="true"><use href="#i-wa"/></svg></a>
+      <a class="btn btn-primary top-cta" href="#anfrage" data-i18n="nav.request">Anfragen</a>
+    </div>
   </div>
 </header>
 
 <main id="top">
   <section class="hero">
+    <picture>
+      <source media="(min-width: 900px)" srcset="img/hero-1920.webp" width="1920" height="1100">
+      <img class="hero-img" src="img/hero-900.webp" width="900" height="1200" alt="" fetchpriority="high" decoding="async">
+    </picture>
     <div class="wrap">
-      <p class="eyebrow" data-i18n="hero.eyebrow"></p>
-      <h1 data-i18n="hero.title"></h1>
-      <p class="lead" data-i18n="hero.lead"></p>
-      <div class="cta">
-        <a class="btn btn-primary" href="#anfrage" data-i18n="cta.request"></a>
-        <a class="btn btn-wa" href="https://wa.me/41798850239" target="_blank" rel="noopener">WhatsApp</a>
-        <a class="btn btn-tg" href="https://t.me/+41798850239" target="_blank" rel="noopener">Telegram</a>
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="hero.eyebrow">Serviced Apartments in Zürich</p>
+        <h1 data-i18n="hero.title">Ihr Zuhause auf Zeit in Zürich</h1>
+        <p class="lead" data-i18n="hero.lead"></p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#anfrage" data-i18n="cta.request">Unverbindlich anfragen</a>
+          <a class="btn btn-glass" href="https://wa.me/41798850239" target="_blank" rel="noopener"><svg class="ico fill" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+        </div>
+        <ul class="hero-meta">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.b4">Ab 1 Woche bis mehrere Monate</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.b3">Für Gäste kostenlos</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.b2">Antwort in der Regel innert 24 Stunden</span></li>
+        </ul>
       </div>
-      <ul class="badges">
-        <li data-i18n="hero.b1"></li><li data-i18n="hero.b2"></li><li data-i18n="hero.b3"></li>
-      </ul>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="ablauf">
     <div class="wrap">
-      <h2 data-i18n="how.title"></h2>
+      <div class="head reveal">
+        <p class="eyebrow" data-i18n="how.eyebrow">Ablauf</p>
+        <h2 data-i18n="how.title">So funktioniert es</h2>
+        <p class="sub" data-i18n="how.lead"></p>
+      </div>
       <ol class="steps">
-        <li><span class="num">1</span><h3 data-i18n="how.s1t"></h3><p data-i18n="how.s1"></p></li>
-        <li><span class="num">2</span><h3 data-i18n="how.s2t"></h3><p data-i18n="how.s2"></p></li>
-        <li><span class="num">3</span><h3 data-i18n="how.s3t"></h3><p data-i18n="how.s3"></p></li>
+        <li class="reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg></span><h3 data-i18n="how.s1t"></h3><p data-i18n="how.s1"></p></li>
+        <li class="reveal d1"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg></span><h3 data-i18n="how.s2t"></h3><p data-i18n="how.s2"></p></li>
+        <li class="reveal d2"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg></span><h3 data-i18n="how.s3t"></h3><p data-i18n="how.s3"></p></li>
       </ol>
     </div>
   </section>
 
-  <section class="section alt">
-    <div class="wrap">
-      <h2 data-i18n="who.title"></h2>
-      <div class="cards">
-        <div class="card"><h3 data-i18n="who.c1t"></h3><p data-i18n="who.c1"></p></div>
-        <div class="card"><h3 data-i18n="who.c2t"></h3><p data-i18n="who.c2"></p></div>
-        <div class="card"><h3 data-i18n="who.c3t"></h3><p data-i18n="who.c3"></p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap two">
-      <div>
-        <h2 data-i18n="inc.title"></h2>
-        <ul class="checks">
-          <li data-i18n="inc.l1"></li><li data-i18n="inc.l2"></li><li data-i18n="inc.l3"></li><li data-i18n="inc.l4"></li><li data-i18n="inc.l5"></li>
+  <section class="section paper" id="inklusive">
+    <div class="wrap split">
+      <figure class="photo reveal">
+        <img src="img/interior.webp" width="1100" height="1200" loading="lazy" decoding="async" alt="" data-i18n-alt="inc.imgalt">
+        <figcaption data-i18n="inc.imgcap">Symbolbild</figcaption>
+      </figure>
+      <div class="reveal d1">
+        <p class="eyebrow" data-i18n="inc.eyebrow">Ausstattung</p>
+        <h2 data-i18n="inc.title">Typischerweise inklusive</h2>
+        <ul class="feat">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-kitchen"/></svg><span data-i18n="inc.l1"></span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-wifi"/></svg><span data-i18n="inc.l2"></span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-bed"/></svg><span data-i18n="inc.l3"></span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-sparkle"/></svg><span data-i18n="inc.l4"></span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-train"/></svg><span data-i18n="inc.l5"></span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg><span data-i18n="inc.l6"></span></li>
         </ul>
         <p class="note" data-i18n="inc.note"></p>
-      </div>
-      <div class="price">
-        <h3 data-i18n="price.title"></h3>
-        <p class="price-row"><span data-i18n="price.week"></span><strong data-i18n="price.weekv"></strong></p>
-        <p class="price-row"><span data-i18n="price.month"></span><strong data-i18n="price.monthv"></strong></p>
-        <p class="note" data-i18n="price.note"></p>
+        <div class="price">
+          <h3 data-i18n="price.title"></h3>
+          <p class="price-row"><span data-i18n="price.week"></span><strong data-i18n="price.weekv"></strong></p>
+          <p class="price-row"><span data-i18n="price.month"></span><strong data-i18n="price.monthv"></strong></p>
+          <p class="note" data-i18n="price.note"></p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section alt" id="anfrage">
+  <section class="section sand" id="gegenden">
     <div class="wrap">
-      <h2 data-i18n="form.title"></h2>
-      <p class="lead small" data-i18n="form.lead"></p>
-      <form class="form" name="anfrage" method="POST" action="/danke.html" data-netlify="true" netlify-honeypot="website">
+      <div class="head reveal">
+        <p class="eyebrow" data-i18n="area.eyebrow">Gegenden</p>
+        <h2 data-i18n="area.title">Wo möchten Sie wohnen?</h2>
+        <p class="sub" data-i18n="area.lead"></p>
+      </div>
+      <div class="areas">
+        <article class="area reveal"><img src="img/area-city.webp" width="800" height="600" loading="lazy" decoding="async" alt="" data-i18n-alt="area.c3t"><div><h3 data-i18n="area.c3t"></h3><p data-i18n="area.c3"></p></div></article>
+        <article class="area reveal d1"><img src="img/area-oerlikon.webp" width="800" height="600" loading="lazy" decoding="async" alt="" data-i18n-alt="area.c1t"><div><h3 data-i18n="area.c1t"></h3><p data-i18n="area.c1"></p></div></article>
+        <article class="area reveal d2"><img src="img/area-airport.webp" width="800" height="600" loading="lazy" decoding="async" alt="" data-i18n-alt="area.c2t"><div><h3 data-i18n="area.c2t"></h3><p data-i18n="area.c2"></p></div></article>
+        <article class="area reveal d3"><img src="img/area-altstetten.webp" width="800" height="600" loading="lazy" decoding="async" alt="" data-i18n-alt="area.c4t"><div><h3 data-i18n="area.c4t"></h3><p data-i18n="area.c4"></p></div></article>
+      </div>
+      <p class="after reveal" data-i18n="area.other"></p>
+    </div>
+  </section>
+
+  <section class="section" id="fuer-wen">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="eyebrow" data-i18n="who.eyebrow">Gäste</p>
+        <h2 data-i18n="who.title">Für wen?</h2>
+      </div>
+      <div class="cards">
+        <div class="card reveal"><h3 data-i18n="who.c1t"></h3><p data-i18n="who.c1"></p></div>
+        <div class="card reveal d1"><h3 data-i18n="who.c2t"></h3><p data-i18n="who.c2"></p></div>
+        <div class="card reveal d2"><h3 data-i18n="who.c3t"></h3><p data-i18n="who.c3"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark" id="warum">
+    <div class="wrap">
+      <div class="head reveal">
+        <p class="eyebrow" data-i18n="why.eyebrow">Vorteile</p>
+        <h2 data-i18n="why.title">Warum ZurichStay</h2>
+      </div>
+      <div class="why">
+        <article class="reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg></span><h3 data-i18n="why.c1t"></h3><p data-i18n="why.c1"></p></article>
+        <article class="reveal d1"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg></span><h3 data-i18n="why.c2t"></h3><p data-i18n="why.c2"></p></article>
+        <article class="reveal d2"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span><h3 data-i18n="why.c3t"></h3><p data-i18n="why.c3"></p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="head center reveal">
+        <h2 data-i18n="faq.title">Häufige Fragen</h2>
+      </div>
+      <div class="faq reveal">
+        <details><summary data-i18n="faq.q1"></summary><p data-i18n="faq.a1"></p></details>
+        <details><summary data-i18n="faq.q2"></summary><p data-i18n="faq.a2"></p></details>
+        <details><summary data-i18n="faq.q3"></summary><p data-i18n="faq.a3"></p></details>
+        <details><summary data-i18n="faq.q4"></summary><p data-i18n="faq.a4"></p></details>
+        <details><summary data-i18n="faq.q5"></summary><p data-i18n="faq.a5"></p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark" id="anfrage">
+    <div class="wrap request">
+      <div class="request-side reveal">
+        <p class="eyebrow" data-i18n="form.eyebrow">Anfrage</p>
+        <h2 data-i18n="form.title">Unverbindliche Anfrage</h2>
+        <p class="sub" data-i18n="form.lead"></p>
+        <ul class="ticks">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.b3"></span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.b2"></span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.b1">Deutsch · English · Українська · Русский</span></li>
+        </ul>
+        <div class="direct">
+          <h3 data-i18n="form.alt">Lieber direkt schreiben?</h3>
+          <p data-i18n="form.altlead"></p>
+          <div class="channels">
+            <a href="https://wa.me/41798850239" target="_blank" rel="noopener"><svg class="ico fill" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
+            <a href="https://t.me/+41798850239" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg>Telegram</a>
+            <a class="wide" href="mailto:info@zurichstay.ch"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>info@zurichstay.ch</a>
+            <a class="wide" href="tel:+41798850239"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>+41 79 885 02 39</a>
+          </div>
+        </div>
+      </div>
+      <form class="form reveal d1" name="anfrage" method="POST" action="/danke.html" data-netlify="true" netlify-honeypot="website">
         <input type="hidden" name="form-name" value="anfrage">
         <input type="hidden" name="sprache" id="f-lang" value="de">
-        <p class="hp"><label>Website <input name="website"></label></p>
+        <p class="hp"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></p>
         <div class="grid">
-          <label><span data-i18n="form.name"></span><input name="name" required autocomplete="name"></label>
-          <label><span data-i18n="form.email"></span><input type="email" name="email" required autocomplete="email"></label>
-          <label><span data-i18n="form.phone"></span><input name="telefon" autocomplete="tel"></label>
-          <label><span data-i18n="form.persons"></span><input type="number" name="personen" min="1" max="10" value="1"></label>
-          <label><span data-i18n="form.from"></span><input type="date" name="anreise" required></label>
-          <label><span data-i18n="form.to"></span><input type="date" name="abreise"></label>
-          <label><span data-i18n="form.budget"></span><input name="budget" data-i18n-ph="form.budgetph"></label>
-          <label><span data-i18n="form.area"></span><input name="gegend" data-i18n-ph="form.areaph"></label>
+          <label><span data-i18n="form.name">Name</span><input name="name" required autocomplete="name"></label>
+          <label><span data-i18n="form.email">E-Mail</span><input type="email" name="email" required autocomplete="email"></label>
+          <label><span data-i18n="form.phone">Telefon / WhatsApp</span><input type="tel" name="telefon" autocomplete="tel"></label>
+          <label><span data-i18n="form.persons">Personen</span><input type="number" name="personen" min="1" max="10" value="1" inputmode="numeric"></label>
+          <label><span data-i18n="form.from">Anreise</span><input type="date" name="anreise" required></label>
+          <label><span data-i18n="form.to">Abreise (ca.)</span><input type="date" name="abreise"></label>
+          <label><span data-i18n="form.budget">Budget</span><input name="budget" data-i18n-ph="form.budgetph"></label>
+          <label><span data-i18n="form.area">Gewünschte Gegend</span><input name="gegend" data-i18n-ph="form.areaph"></label>
         </div>
-        <label><span data-i18n="form.msg"></span><textarea name="nachricht" rows="4" data-i18n-ph="form.msgph"></textarea></label>
+        <label><span data-i18n="form.msg">Nachricht</span><textarea name="nachricht" rows="4" data-i18n-ph="form.msgph"></textarea></label>
         <label class="consent"><input type="checkbox" name="einwilligung" required> <span data-i18n-html="form.consent"></span></label>
-        <button class="btn btn-primary" type="submit" data-i18n="form.send"></button>
+        <button class="btn btn-primary btn-block" type="submit" data-i18n="form.send">Anfrage senden</button>
       </form>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <h2 data-i18n="faq.title"></h2>
-      <details><summary data-i18n="faq.q1"></summary><p data-i18n="faq.a1"></p></details>
-      <details><summary data-i18n="faq.q2"></summary><p data-i18n="faq.a2"></p></details>
-      <details><summary data-i18n="faq.q3"></summary><p data-i18n="faq.a3"></p></details>
-      <details><summary data-i18n="faq.q4"></summary><p data-i18n="faq.a4"></p></details>
-      <details><summary data-i18n="faq.q5"></summary><p data-i18n="faq.a5"></p></details>
     </div>
   </section>
 </main>
 
 <footer class="foot">
-  <div class="wrap foot-inner">
-    <div>
-      <p class="logo"><span class="logo-mark">Z</span>ZurichStay</p>
-      <p data-i18n="foot.tag"></p>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <p class="logo"><span class="logo-mark">Z</span>ZurichStay</p>
+        <p data-i18n="foot.tag">Möbliert wohnen in Zürich auf Zeit.</p>
+        <p class="note" data-i18n="foot.note">ZurichStay vermittelt Unterkünfte von Drittanbietern und ist nicht Vermieter.</p>
+      </div>
+      <div>
+        <h3 data-i18n="foot.contact">Kontakt</h3>
+        <ul>
+          <li><a href="mailto:info@zurichstay.ch">info@zurichstay.ch</a></li>
+          <li><a href="tel:+41798850239">+41 79 885 02 39</a></li>
+          <li><a href="https://wa.me/41798850239" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://t.me/+41798850239" target="_blank" rel="noopener">Telegram</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="foot.more">Mehr</h3>
+        <ul>
+          <li><a href="https://t.me/zurichstay" target="_blank" rel="noopener">Telegram: @zurichstay</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61596975067848" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="impressum.html" data-i18n="foot.imp">Impressum</a></li>
+          <li><a href="datenschutz.html" data-i18n="foot.priv">Datenschutz</a></li>
+        </ul>
+      </div>
     </div>
-    <ul>
-      <li><a href="mailto:info@zurichstay.ch">info@zurichstay.ch</a></li>
-      <li><a href="tel:+41798850239">+41 79 885 02 39</a></li>
-      <li><a href="https://t.me/zurichstay" target="_blank" rel="noopener">Telegram: @zurichstay</a> · <a href="https://www.facebook.com/profile.php?id=61596975067848" target="_blank" rel="noopener">Facebook</a></li>
-      <li><a href="impressum.html" data-i18n="foot.imp"></a> · <a href="datenschutz.html" data-i18n="foot.priv"></a></li>
-    </ul>
+    <div class="foot-bottom"><span>© 2026 ZurichStay</span><span data-i18n="foot.photos">Fotos: Unsplash</span></div>
   </div>
 </footer>
+
+<div class="bar" id="bar">
+  <a class="btn btn-primary" href="#anfrage" data-i18n="cta.request">Unverbindlich anfragen</a>
+  <a class="btn btn-wa" href="https://wa.me/41798850239" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ico fill" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+</div>
 <script src="js/i18n.js"></script>
 <script src="js/main.js"></script>
 </body>
