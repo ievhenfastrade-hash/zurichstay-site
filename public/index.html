@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZurichStay – Möbliert wohnen in Zürich auf Zeit</title>
+<meta name="description" content="Serviced Apartments in Zürich ab 1 Woche bis mehrere Monate. Persönliche Vermittlung auf Deutsch, Englisch, Ukrainisch und Russisch.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="ZurichStay – Möbliert wohnen in Zürich auf Zeit">
+<meta property="og:description" content="Serviced Apartments in Zürich ab 1 Woche. Persönliche Vermittlung in 4 Sprachen.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zurichstay.ch/">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="logo" href="#top"><span class="logo-mark">Z</span>ZurichStay</a>
+    <nav class="lang" aria-label="Language">
+      <button data-lang="de">DE</button><button data-lang="en">EN</button><button data-lang="uk">UA</button><button data-lang="ru">RU</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="hero.eyebrow"></p>
+      <h1 data-i18n="hero.title"></h1>
+      <p class="lead" data-i18n="hero.lead"></p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#anfrage" data-i18n="cta.request"></a>
+        <a class="btn btn-wa" href="https://wa.me/41798850239" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-tg" href="https://t.me/+41798850239" target="_blank" rel="noopener">Telegram</a>
+      </div>
+      <ul class="badges">
+        <li data-i18n="hero.b1"></li><li data-i18n="hero.b2"></li><li data-i18n="hero.b3"></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 data-i18n="how.title"></h2>
+      <ol class="steps">
+        <li><span class="num">1</span><h3 data-i18n="how.s1t"></h3><p data-i18n="how.s1"></p></li>
+        <li><span class="num">2</span><h3 data-i18n="how.s2t"></h3><p data-i18n="how.s2"></p></li>
+        <li><span class="num">3</span><h3 data-i18n="how.s3t"></h3><p data-i18n="how.s3"></p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <h2 data-i18n="who.title"></h2>
+      <div class="cards">
+        <div class="card"><h3 data-i18n="who.c1t"></h3><p data-i18n="who.c1"></p></div>
+        <div class="card"><h3 data-i18n="who.c2t"></h3><p data-i18n="who.c2"></p></div>
+        <div class="card"><h3 data-i18n="who.c3t"></h3><p data-i18n="who.c3"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two">
+      <div>
+        <h2 data-i18n="inc.title"></h2>
+        <ul class="checks">
+          <li data-i18n="inc.l1"></li><li data-i18n="inc.l2"></li><li data-i18n="inc.l3"></li><li data-i18n="inc.l4"></li><li data-i18n="inc.l5"></li>
+        </ul>
+        <p class="note" data-i18n="inc.note"></p>
+      </div>
+      <div class="price">
+        <h3 data-i18n="price.title"></h3>
+        <p class="price-row"><span data-i18n="price.week"></span><strong data-i18n="price.weekv"></strong></p>
+        <p class="price-row"><span data-i18n="price.month"></span><strong data-i18n="price.monthv"></strong></p>
+        <p class="note" data-i18n="price.note"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="anfrage">
+    <div class="wrap">
+      <h2 data-i18n="form.title"></h2>
+      <p class="lead small" data-i18n="form.lead"></p>
+      <form class="form" name="anfrage" method="POST" action="/danke.html" data-netlify="true" netlify-honeypot="website">
+        <input type="hidden" name="form-name" value="anfrage">
+        <input type="hidden" name="sprache" id="f-lang" value="de">
+        <p class="hp"><label>Website <input name="website"></label></p>
+        <div class="grid">
+          <label><span data-i18n="form.name"></span><input name="name" required autocomplete="name"></label>
+          <label><span data-i18n="form.email"></span><input type="email" name="email" required autocomplete="email"></label>
+          <label><span data-i18n="form.phone"></span><input name="telefon" autocomplete="tel"></label>
+          <label><span data-i18n="form.persons"></span><input type="number" name="personen" min="1" max="10" value="1"></label>
+          <label><span data-i18n="form.from"></span><input type="date" name="anreise" required></label>
+          <label><span data-i18n="form.to"></span><input type="date" name="abreise"></label>
+          <label><span data-i18n="form.budget"></span><input name="budget" data-i18n-ph="form.budgetph"></label>
+          <label><span data-i18n="form.area"></span><input name="gegend" data-i18n-ph="form.areaph"></label>
+        </div>
+        <label><span data-i18n="form.msg"></span><textarea name="nachricht" rows="4" data-i18n-ph="form.msgph"></textarea></label>
+        <label class="consent"><input type="checkbox" name="einwilligung" required> <span data-i18n-html="form.consent"></span></label>
+        <button class="btn btn-primary" type="submit" data-i18n="form.send"></button>
+      </form>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 data-i18n="faq.title"></h2>
+      <details><summary data-i18n="faq.q1"></summary><p data-i18n="faq.a1"></p></details>
+      <details><summary data-i18n="faq.q2"></summary><p data-i18n="faq.a2"></p></details>
+      <details><summary data-i18n="faq.q3"></summary><p data-i18n="faq.a3"></p></details>
+      <details><summary data-i18n="faq.q4"></summary><p data-i18n="faq.a4"></p></details>
+      <details><summary data-i18n="faq.q5"></summary><p data-i18n="faq.a5"></p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div>
+      <p class="logo"><span class="logo-mark">Z</span>ZurichStay</p>
+      <p data-i18n="foot.tag"></p>
+    </div>
+    <ul>
+      <li><a href="mailto:info@zurichstay.ch">info@zurichstay.ch</a></li>
+      <li><a href="tel:+41798850239">+41 79 885 02 39</a></li>
+      <li><a href="impressum.html" data-i18n="foot.imp"></a> · <a href="datenschutz.html" data-i18n="foot.priv"></a></li>
+    </ul>
+  </div>
+</footer>
+<script src="js/i18n.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
