@@ -279,3 +279,11 @@ details p{padding:0 22px 22px;color:var(--muted)}
   *,*::before,*::after{transition:none!important;animation:none!important}
   .js .reveal{opacity:1;transform:none}
 }
+
+/* booking request */
+.form select{display:block;width:100%;margin-top:7px;margin-bottom:16px;padding:13px 14px;border:1.5px solid var(--line-2);border-radius:var(--r-sm);background:var(--cream);color:var(--ink);font:inherit}
+.form select:focus{outline:0;border-color:var(--navy-2);background:#fff;box-shadow:0 0 0 4px rgba(31,50,99,.12)}
+.b-status{display:grid;gap:4px;margin:0 0 16px;padding:14px 16px;border-radius:var(--r-sm);border-left:4px solid #b7791f;background:#fdf6e7;color:var(--ink);font-size:14.5px;line-height:1.45}
+.b-status.free{border-color:#2f855a;background:#eaf6ef}
+.b-status.busy{border-color:#c2371f;background:#fdecea}
+.b-status[hidden]{display:none}

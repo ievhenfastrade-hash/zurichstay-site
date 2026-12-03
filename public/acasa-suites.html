@@ -52,7 +52,7 @@
         <p class="eyebrow" data-i18n="ac.eyebrow"></p>
         <h1 style="font-family:var(--serif)" data-i18n="ac.title"></h1>
         <p class="sub" data-i18n="ac.lead"></p>
-        <p style="margin-top:22px"><a class="btn btn-primary" href="index.html#anfrage" data-i18n="ac.cta"></a></p>
+        <p style="margin-top:22px"><a class="btn btn-primary" href="#buchen" data-i18n="ac.cta"></a></p>
       </div>
     </div>
   </section>
@@ -77,6 +77,48 @@
       <p class="note reveal" style="margin-top:18px" data-i18n="ac.price"></p>
     </div>
   </section>
+  <section class="section dark" id="buchen">
+    <div class="wrap request">
+      <div class="request-side reveal">
+        <p class="eyebrow" data-i18n="bk.eyebrow"></p>
+        <h2 data-i18n="bk.title"></h2>
+        <p class="sub" data-i18n="bk.lead"></p>
+        <ul class="ticks">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.b3"></span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.b2"></span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.b1"></span></li>
+        </ul>
+      </div>
+      <form class="form reveal d1" id="buchung" data-operator="acasa" name="buchung" method="POST" action="/danke.html" data-netlify="true" netlify-honeypot="website">
+        <input type="hidden" name="form-name" value="buchung">
+        <input type="hidden" name="anbieter" value="Acasa Suites">
+        <input type="hidden" name="sprache" id="f-lang" value="de">
+        <p class="hp"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></p>
+        <label><span data-i18n="bk.cat"></span>
+          <select name="kategorie">
+            <option value="classic" data-i18n="ac.c1t"></option>
+            <option value="studio" data-i18n="ac.c2t" selected></option>
+            <option value="suite" data-i18n="ac.c3t"></option>
+            <option value="rooftop" data-i18n="ac.c4t"></option>
+          </select></label>
+        <div class="grid">
+          <label><span data-i18n="form.from"></span><input type="date" name="anreise" required></label>
+          <label><span data-i18n="form.to"></span><input type="date" name="abreise" required></label>
+        </div>
+        <p class="b-status" id="b-status" hidden aria-live="polite"></p>
+        <div class="grid">
+          <label><span data-i18n="form.name"></span><input name="name" required autocomplete="name"></label>
+          <label><span data-i18n="form.email"></span><input type="email" name="email" required autocomplete="email"></label>
+          <label><span data-i18n="form.phone"></span><input type="tel" name="telefon" autocomplete="tel"></label>
+          <label><span data-i18n="form.persons"></span><input type="number" name="personen" min="1" max="6" value="1" inputmode="numeric"></label>
+        </div>
+        <label><span data-i18n="form.msg"></span><textarea name="nachricht" rows="3"></textarea></label>
+        <label class="consent"><input type="checkbox" name="einwilligung" required> <span data-i18n-html="form.consent"></span></label>
+        <button class="btn btn-primary btn-block" type="submit" data-i18n="bk.send"></button>
+        <p class="note" style="margin-top:12px" data-i18n="bk.note"></p>
+      </form>
+    </div>
+  </section>
   <section class="section">
     <div class="wrap">
       <div class="head reveal"><h2 data-i18n="ac.how"></h2></div>
@@ -85,7 +127,7 @@
         <li class="reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg></span><p data-i18n="ac.h2"></p></li>
         <li class="reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-key"/></svg></span><p data-i18n="ac.h3"></p></li>
       </ol>
-      <p class="after reveal"><a class="btn btn-primary" href="index.html#anfrage" data-i18n="ac.cta"></a></p>
+      <p class="after reveal"><a class="btn btn-primary" href="#buchen" data-i18n="ac.cta"></a></p>
       <p class="after reveal"><span data-i18n="ac.src"></span> · <a href="index.html" data-i18n="ac.back"></a></p>
     </div>
   </section>
@@ -122,5 +164,6 @@
 <script src="js/i18n.js"></script>
 <script src="js/acasa-i18n.js"></script>
 <script src="js/main.js"></script>
+<script src="js/booking.js"></script>
 </body>
 </html>
