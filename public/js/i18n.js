@@ -103,7 +103,8 @@ window.I18N = {
     "foot.note": "ZurichStay vermittelt Unterkünfte von Drittanbietern und ist nicht Vermieter.",
     "foot.contact": "Kontakt",
     "foot.more": "Mehr",
-    "foot.photos": "Fotos: Unsplash"
+    "foot.photos": "Fotos: Unsplash",
+    "foot.bb": "Ein Projekt von <a href=\"https://bridgeandbuild.eu\" target=\"_blank\" rel=\"noopener\">Bridge &amp; Build</a>"
   },
   en: {
     "meta.title": "ZurichStay – Furnished temporary housing in Zurich",
@@ -209,7 +210,8 @@ window.I18N = {
     "foot.note": "ZurichStay arranges accommodation from third-party providers and is not the landlord.",
     "foot.contact": "Contact",
     "foot.more": "More",
-    "foot.photos": "Photos: Unsplash"
+    "foot.photos": "Photos: Unsplash",
+    "foot.bb": "A project of <a href=\"https://bridgeandbuild.eu\" target=\"_blank\" rel=\"noopener\">Bridge &amp; Build</a>"
   },
   uk: {
     "meta.title": "ZurichStay – Мебльоване житло в Цюриху на час",
@@ -315,7 +317,8 @@ window.I18N = {
     "foot.note": "ZurichStay підбирає житло сторонніх орендодавців і не є орендодавцем.",
     "foot.contact": "Контакти",
     "foot.more": "Більше",
-    "foot.photos": "Фото: Unsplash"
+    "foot.photos": "Фото: Unsplash",
+    "foot.bb": "Проєкт <a href=\"https://bridgeandbuild.eu\" target=\"_blank\" rel=\"noopener\">Bridge &amp; Build</a>"
   },
   ru: {
     "meta.title": "ZurichStay – Меблированное жильё в Цюрихе на время",
@@ -421,6 +424,7 @@ window.I18N = {
     "foot.note": "ZurichStay подбирает жильё сторонних арендодателей и не является арендодателем.",
     "foot.contact": "Контакты",
     "foot.more": "Ещё",
-    "foot.photos": "Фото: Unsplash"
+    "foot.photos": "Фото: Unsplash",
+    "foot.bb": "Проект <a href=\"https://bridgeandbuild.eu\" target=\"_blank\" rel=\"noopener\">Bridge &amp; Build</a>"
   }
 };
