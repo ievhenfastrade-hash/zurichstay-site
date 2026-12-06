@@ -287,3 +287,19 @@ details p{padding:0 22px 22px;color:var(--muted)}
 .b-status.free{border-color:#2f855a;background:#eaf6ef}
 .b-status.busy{border-color:#c2371f;background:#fdecea}
 .b-status[hidden]{display:none}
+
+/* Footer: icon contact list and social buttons */
+.foot-label{margin:26px 0 12px;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--coral)}
+.social{display:flex;gap:10px}
+.social a{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;color:#fff;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);transition:background .25s,border-color .25s,transform .25s,box-shadow .25s}
+.social a:hover{color:#fff;text-decoration:none;background:var(--coral);border-color:var(--coral);transform:translateY(-3px);box-shadow:0 10px 24px -10px var(--coral)}
+.social .ico{width:19px;height:19px}
+.foot .clist li{margin:0 0 12px}
+.clist a{display:inline-flex;align-items:center;gap:14px}
+.clist a:hover{text-decoration:none}
+.ci{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:11px;color:var(--coral);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);transition:background .25s,border-color .25s,color .25s}
+.ci .ico{width:17px;height:17px}
+.clist a:hover .ci{color:#fff;background:var(--coral);border-color:var(--coral)}
+.llist a{position:relative;padding-left:16px}
+.llist a::before{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;margin-top:-3px;border-top:1.6px solid var(--coral);border-right:1.6px solid var(--coral);transform:rotate(45deg)}
+.llist a:hover{text-decoration:none}

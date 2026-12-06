@@ -1,5 +1,6 @@
 window.I18N = {
   de: {
+    "foot.follow": "Folgen Sie uns",
     "partner.eyebrow": "Partner-Unterkunft",
     "partner.title": "Acasa Suites, Zürich Nord",
     "partner.lead": "Hotelzimmer und Serviced Apartments an der Binzmühlestrasse, mit Gym und Spa. Ab 7 Nächten mit Longstay-Rate.",
@@ -112,6 +113,7 @@ window.I18N = {
     "foot.bb": "Ein Projekt von <a href=\"https://bridgeandbuild.eu\" target=\"_blank\" rel=\"noopener\">Bridge &amp; Build</a>"
   },
   en: {
+    "foot.follow": "Follow us",
     "partner.eyebrow": "Partner accommodation",
     "partner.title": "Acasa Suites, Zurich North",
     "partner.lead": "Hotel rooms and serviced apartments on Binzmühlestrasse, with gym and spa. Long-stay rate from 7 nights.",
@@ -224,6 +226,7 @@ window.I18N = {
     "foot.bb": "A project of <a href=\"https://bridgeandbuild.eu\" target=\"_blank\" rel=\"noopener\">Bridge &amp; Build</a>"
   },
   uk: {
+    "foot.follow": "Ми в соцмережах",
     "partner.eyebrow": "Партнерське житло",
     "partner.title": "Acasa Suites, північ Цюриха",
     "partner.lead": "Готельні номери та сервісні апартаменти на Binzmühlestrasse, з тренажерним залом і спа. Тариф для тривалого проживання від 7 ночей.",
@@ -336,6 +339,7 @@ window.I18N = {
     "foot.bb": "Проєкт <a href=\"https://bridgeandbuild.eu\" target=\"_blank\" rel=\"noopener\">Bridge &amp; Build</a>"
   },
   ru: {
+    "foot.follow": "Мы в соцсетях",
     "partner.eyebrow": "Партнёрское жильё",
     "partner.title": "Acasa Suites, север Цюриха",
     "partner.lead": "Гостиничные номера и сервисные апартаменты на Binzmühlestrasse, с тренажёрным залом и спа. Тариф для длительного проживания от 7 ночей.",
