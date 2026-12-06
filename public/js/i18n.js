@@ -1,5 +1,10 @@
 window.I18N = {
   de: {
+    "partner.eyebrow": "Partner-Unterkunft",
+    "partner.title": "Acasa Suites, Zürich Nord",
+    "partner.lead": "Hotelzimmer und Serviced Apartments an der Binzmühlestrasse, mit Gym und Spa. Ab 7 Nächten mit Longstay-Rate.",
+    "partner.cta": "Zimmer und Anfrage",
+    "partner.imgalt": "Acasa Suites, Zürich",
     "meta.title": "ZurichStay – Möbliert wohnen in Zürich auf Zeit",
     "hero.eyebrow": "Serviced Apartments in Zürich",
     "hero.title": "Ihr Zuhause auf Zeit in Zürich",
@@ -107,6 +112,11 @@ window.I18N = {
     "foot.bb": "Ein Projekt von <a href=\"https://bridgeandbuild.eu\" target=\"_blank\" rel=\"noopener\">Bridge &amp; Build</a>"
   },
   en: {
+    "partner.eyebrow": "Partner accommodation",
+    "partner.title": "Acasa Suites, Zurich North",
+    "partner.lead": "Hotel rooms and serviced apartments on Binzmühlestrasse, with gym and spa. Long-stay rate from 7 nights.",
+    "partner.cta": "Rooms and request",
+    "partner.imgalt": "Acasa Suites, Zürich",
     "meta.title": "ZurichStay – Furnished temporary housing in Zurich",
     "hero.eyebrow": "Serviced apartments in Zurich",
     "hero.title": "Your temporary home in Zurich",
@@ -214,6 +224,11 @@ window.I18N = {
     "foot.bb": "A project of <a href=\"https://bridgeandbuild.eu\" target=\"_blank\" rel=\"noopener\">Bridge &amp; Build</a>"
   },
   uk: {
+    "partner.eyebrow": "Партнерське житло",
+    "partner.title": "Acasa Suites, північ Цюриха",
+    "partner.lead": "Готельні номери та сервісні апартаменти на Binzmühlestrasse, з тренажерним залом і спа. Тариф для тривалого проживання від 7 ночей.",
+    "partner.cta": "Номери та запит",
+    "partner.imgalt": "Acasa Suites, Zürich",
     "meta.title": "ZurichStay – Мебльоване житло в Цюриху на час",
     "hero.eyebrow": "Сервісні апартаменти в Цюриху",
     "hero.title": "Ваш тимчасовий дім у Цюриху",
@@ -321,6 +336,11 @@ window.I18N = {
     "foot.bb": "Проєкт <a href=\"https://bridgeandbuild.eu\" target=\"_blank\" rel=\"noopener\">Bridge &amp; Build</a>"
   },
   ru: {
+    "partner.eyebrow": "Партнёрское жильё",
+    "partner.title": "Acasa Suites, север Цюриха",
+    "partner.lead": "Гостиничные номера и сервисные апартаменты на Binzmühlestrasse, с тренажёрным залом и спа. Тариф для длительного проживания от 7 ночей.",
+    "partner.cta": "Номера и запрос",
+    "partner.imgalt": "Acasa Suites, Zürich",
     "meta.title": "ZurichStay – Меблированное жильё в Цюрихе на время",
     "hero.eyebrow": "Сервисные апартаменты в Цюрихе",
     "hero.title": "Ваш временный дом в Цюрихе",
