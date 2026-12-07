@@ -14,7 +14,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Datenschutz – ZurichStay</title><meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#14213d">
+<meta name="theme-color" content="#0f172a">
 <link rel="preload" href="fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
@@ -40,8 +40,32 @@
   <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.700a1.940 1.940 0 0 1-2.060 0L2 7"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.920v3a2 2 0 0 1-2.180 2 19.790 19.790 0 0 1-8.630-3.070 19.500 19.500 0 0 1-6-6 19.790 19.790 0 0 1-3.070-8.670A2 2 0 0 1 4.110 2h3a2 2 0 0 1 2 1.720 12.840 12.840 0 0 0 .7 2.810 2 2 0 0 1-.45 2.110L8.090 9.910a16 16 0 0 0 6 6l1.270-1.270a2 2 0 0 1 2.110-.45 12.840 12.840 0 0 0 2.810.7A2 2 0 0 1 22 16.920z"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17h14"/><path d="M3 17v-4l2.2-5.2A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.3L21 13v4"/><path d="M3 13h18"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></symbol>
 </svg>
-<header class="top"><div class="wrap top-inner"><a class="logo" href="/" aria-label="ZurichStay"><span class="logo-mark">Z</span>ZurichStay</a><div class="top-actions"><a class="top-wa" href="https://wa.me/41798850239" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ico fill" aria-hidden="true"><use href="#i-wa"/></svg></a><a class="btn btn-primary top-cta" href="/#anfrage">Anfragen</a></div></div></header>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="logo" href="/" aria-label="ZurichStay"><span class="logo-mark">Z</span>ZurichStay</a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="/apartments" data-i18n="nav.apts">Apartments</a>
+      <a href="/car-rental" data-i18n="nav.car">Mietwagen</a>
+      <a href="/services" data-i18n="nav.svc">Services</a>
+      <a href="/#gegenden" data-i18n="nav.areas">Gegenden</a>
+      <a href="/#faq" data-i18n="nav.faq">Fragen</a>
+    </nav>
+    <div class="top-actions">
+      <a class="top-wa" href="https://wa.me/41798850239" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ico fill" aria-hidden="true"><use href="#i-wa"/></svg></a>
+      <a class="btn btn-primary top-cta" href="/#anfrage" data-i18n="nav.request">Anfragen</a>
+      <button class="menu-btn" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menü"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
 <main class="wrap legal">
 <h1>Datenschutzerklärung</h1>
 <p>Diese Erklärung informiert darüber, wie ZurichStay Personendaten bearbeitet. Wir halten uns an das Schweizer Bundesgesetz über den Datenschutz (DSG).</p>
@@ -89,6 +113,9 @@
       <div>
         <h3 data-i18n="foot.more">Mehr</h3>
         <ul class="llist">
+          <li><a href="/apartments" data-i18n="foot.apts">Apartments</a></li>
+          <li><a href="/car-rental" data-i18n="foot.car">Mietwagen</a></li>
+          <li><a href="/services" data-i18n="foot.svc">Services</a></li>
           <li><a href="acasa-suites.html">Acasa Suites</a></li>
           <li><a href="impressum.html" data-i18n="foot.imp">Impressum</a></li>
           <li><a href="datenschutz.html" data-i18n="foot.priv">Datenschutz</a></li>
@@ -98,5 +125,6 @@
     <div class="foot-bottom"><span>© 2026 ZurichStay · Ein Projekt von <a href="https://bridgeandbuild.eu" target="_blank" rel="noopener">Bridge &amp; Build</a></span><span>Fotos: Unsplash</span></div>
   </div>
 </footer>
+<script src="js/nav.js"></script>
 </body>
 </html>

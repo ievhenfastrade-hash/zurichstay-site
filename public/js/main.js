@@ -85,9 +85,66 @@
       entries.forEach(function (e) { e.isIntersecting ? visible.add(e.target) : visible.delete(e.target); });
       bar.classList.toggle('hide', visible.size > 0);
     }, { threshold: 0.05 });
-    ['.hero .cta', '#anfrage', '.foot'].forEach(function (sel) {
+    ['.hero .cta', '.qbar', '.page-cta', '#anfrage', '.foot'].forEach(function (sel) {
       var el = document.querySelector(sel);
       if (el) io2.observe(el);
     });
   }
+})();
+
+/* Navigation (mobile menu, current page), quick request bar and form prefill */
+(function () {
+  var top = document.querySelector('.top');
+  var btn = document.querySelector('.menu-btn');
+  if (top && btn) {
+    btn.addEventListener('click', function () {
+      var open = !top.classList.contains('open');
+      top.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.querySelectorAll('.nav a').forEach(function (a) {
+      a.addEventListener('click', function () { top.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); });
+    });
+  }
+  var path = location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+  document.querySelectorAll('.nav a').forEach(function (a) {
+    if (a.getAttribute('href') === path) a.setAttribute('aria-current', 'page');
+  });
+
+  var form = document.querySelector('form[name="anfrage"]');
+  function fill(src) {
+    if (!form) return false;
+    var any = false;
+    ['anreise', 'abreise', 'personen', 'gegend'].forEach(function (k) {
+      var v = src[k];
+      if (v && form.elements[k]) { form.elements[k].value = v; any = true; }
+    });
+    var s = src.s;
+    var dict = (window.I18N || {})[document.documentElement.lang || 'de'] || {};
+    if (s && dict['pre.' + s] && form.elements.nachricht && !form.elements.nachricht.value) {
+      form.elements.nachricht.value = dict['pre.' + s]; any = true;
+    }
+    return any;
+  }
+  // Values passed in the address (from the quick bar or a service link on another page)
+  var p = new URLSearchParams(location.search), src = {};
+  p.forEach(function (v, k) { src[k] = v; });
+  if (fill(src) && location.hash !== '#anfrage') {
+    var t = document.getElementById('anfrage'); if (t) t.scrollIntoView();
+  }
+
+  document.querySelectorAll('.qbar').forEach(function (q) {
+    var today = new Date().toISOString().slice(0, 10);
+    q.querySelectorAll('input[type="date"]').forEach(function (i) { i.min = today; });
+    if (!form) return; // on other pages the bar submits to the home page request form
+    q.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = {};
+      Array.prototype.forEach.call(q.elements, function (el) { if (el.name) v[el.name] = el.value; });
+      fill(v);
+      var t = document.getElementById('anfrage');
+      if (t) t.scrollIntoView({ behavior: 'smooth' });
+      var n = form.elements.name; if (n) setTimeout(function () { n.focus({ preventScroll: true }); }, 600);
+    });
+  });
 })();
