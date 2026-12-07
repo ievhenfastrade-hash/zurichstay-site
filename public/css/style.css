@@ -409,3 +409,9 @@ details p{padding:0 22px 22px;color:var(--muted)}
 .srow{grid-template-columns:150px 1fr auto;padding:12px 22px 12px 12px}
 .srow-img{width:150px;height:104px;object-fit:cover;border-radius:14px}
 @media (max-width:479px){.srow{grid-template-columns:96px 1fr;padding:10px 14px 10px 10px;gap:14px}.srow-img{width:96px;height:84px}.srow h3{font-size:19px}.srow p{font-size:14px}}
+
+/* DiscoverCars widget panel */
+.panel.has-widget{max-width:1080px;display:grid;gap:28px}
+.dc-widget{min-height:500px}
+.dc-widget iframe{width:100%!important;max-width:100%;border:0;border-radius:var(--r-lg);display:block}
+@media (min-width:900px){.panel.has-widget{grid-template-columns:1fr 380px;align-items:start}.panel.has-widget .facts{grid-template-columns:1fr}}
