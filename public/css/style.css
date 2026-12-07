@@ -410,8 +410,15 @@ details p{padding:0 22px 22px;color:var(--muted)}
 .srow-img{width:150px;height:104px;object-fit:cover;border-radius:14px}
 @media (max-width:479px){.srow{grid-template-columns:96px 1fr;padding:10px 14px 10px 10px;gap:14px}.srow-img{width:96px;height:84px}.srow h3{font-size:19px}.srow p{font-size:14px}}
 
-/* DiscoverCars widget panel */
-.panel.has-widget{max-width:1080px;display:grid;gap:28px}
-.dc-widget{min-height:500px}
-.dc-widget iframe{width:100%!important;max-width:100%;border:0;border-radius:var(--r-lg);display:block}
-@media (min-width:900px){.panel.has-widget{grid-template-columns:1fr 380px;align-items:start}.panel.has-widget .facts{grid-template-columns:1fr}}
+/* Car rental: booking hero with DiscoverCars widget */
+.book-hero .wrap{display:grid;gap:28px;align-items:center}
+.powered-hero{margin:4px 0 0;font-size:13.5px;color:rgba(255,255,255,.75);letter-spacing:.02em}
+.powered-hero strong{color:#fff}
+.book-card{background:#fff;border-radius:var(--r-lg);padding:10px;box-shadow:0 30px 70px rgba(11,17,32,.35);min-height:520px;border:1px solid rgba(255,255,255,.6)}
+.book-card iframe{width:100%!important;max-width:100%;border:0;display:block;border-radius:calc(var(--r-lg) - 8px)}
+.book-hero .lead{margin-bottom:12px}
+.help-line{margin:22px 0 0;font-weight:600}
+.help-line a{color:var(--red-ink,#8c6a33)}
+@media (max-width:899px){.book-hero{padding-top:calc(var(--header-h) + 28px)}.book-hero .hero-copy h1::after{margin-top:14px}.book-hero .lead{font-size:16px}}
+@media (min-width:900px){.book-hero .wrap{grid-template-columns:minmax(0,1fr) 420px;gap:48px}.hero.sub.book-hero{min-height:min(88vh,760px);padding-bottom:64px}}
+.book-hero ~ .section .panel{margin-top:0}

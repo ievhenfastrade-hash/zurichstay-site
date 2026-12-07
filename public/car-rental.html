@@ -84,34 +84,31 @@
 </header>
 
 <main id="top">
-  <section class="hero sub">
+  <section class="hero sub book-hero">
     <img class="hero-img" style="object-position:62% 60%" src="https://images.unsplash.com/photo-1506244856291-8910ea843e81?auto=format&fit=crop&w=1000&q=75" srcset="https://images.unsplash.com/photo-1506244856291-8910ea843e81?auto=format&fit=crop&w=800&q=75 800w, https://images.unsplash.com/photo-1506244856291-8910ea843e81?auto=format&fit=crop&w=1400&q=75 1400w, https://images.unsplash.com/photo-1506244856291-8910ea843e81?auto=format&fit=crop&w=2200&q=75 2200w" sizes="100vw" width="2200" height="1466" alt="Weisser SUV auf einer Bergstrasse in den Alpen" fetchpriority="high" decoding="async">
     <div class="wrap">
       <div class="hero-copy">
         <p class="eyebrow" data-i18n="cr.eyebrow">Mietwagen</p>
         <h1 data-i18n="cr.title">Mietwagen in Zürich</h1>
         <p class="lead" data-i18n="cr.lead">Ab Flughafen Zürich oder in der Stadt: Angebote vieler Vermieter vergleichen und direkt online buchen.</p>
-
+        <p class="powered-hero"><span data-i18n="cr.powered">In Partnerschaft mit</span> <strong>DiscoverCars</strong></p>
       </div>
+      <div class="book-card" id="dc-widget" aria-label="DiscoverCars Mietwagen-Suche"></div>
     </div>
   </section>
 
-  <section class="section" style="padding-top:0">
+  <section class="section">
     <div class="wrap">
-      <div class="panel has-widget reveal">
-       <div class="panel-text">
-        <p class="powered"><span data-i18n="cr.powered">In Partnerschaft mit</span> <strong>DiscoverCars</strong></p>
-        <h2 data-i18n="cr.h">Mietwagen finden</h2>
-        <p data-i18n="cr.p">Die Suche, Buchung und Zahlung laufen über DiscoverCars. Dort sehen Sie aktuelle Preise, Fahrzeuge und Bedingungen für Ihre Daten.</p>
-        <p class="cta"><a class="btn btn-primary" href="https://www.discovercars.com/?a_aid=zurichstay" target="_blank" rel="sponsored noopener" data-dc="car-page"><svg class="ico" aria-hidden="true"><use href="#i-car"/></svg><span data-i18n="cr.cta">Mietwagen vergleichen</span></a><a class="btn btn-line" href="https://wa.me/41798850239" target="_blank" rel="noopener" data-i18n="cr.help">Fragen? Schreiben Sie uns</a></p>
+      <div class="panel reveal">
+        <h2 data-i18n="cr.h">Gut zu wissen</h2>
+        <p data-i18n="cr.p">Sie suchen direkt hier auf der Seite. Buchung und Zahlung laufen sicher über unseren Partner DiscoverCars – mit aktuellen Preisen, Fahrzeugen und Bedingungen für Ihre Daten.</p>
         <ul class="facts">
           <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="cr.f1">Buchung und Zahlung direkt bei DiscoverCars – nicht bei ZurichStay.</span></li>
           <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="cr.f2">Das Fahrzeug stellt der jeweilige Vermieter; den Mietvertrag schliessen Sie mit ihm.</span></li>
           <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="cr.f3">Kaution, Versicherung, Kilometer und Fahreralter hängen vom Angebot ab – bitte vor der Buchung prüfen.</span></li>
           <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="cr.f4">Partnerlink: Ihr Preis ändert sich nicht, wir erhalten eine Provision.</span></li>
         </ul>
-       </div>
-       <div class="dc-widget" id="dc-widget" aria-label="DiscoverCars Mietwagen-Suche"></div>
+        <p class="help-line"><a href="https://wa.me/41798850239" target="_blank" rel="noopener" data-i18n="cr.help">Fragen? Schreiben Sie uns</a></p>
       </div>
       <div class="icons4" style="margin-top:56px">
         <div class="reveal"><span class="badge"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span><h3 data-i18n="cr.i1t">Flughafen oder Stadt</h3><p data-i18n="cr.i1">Abholung am Flughafen Zürich oder in der Stadt</p></div>
@@ -210,11 +207,11 @@
       'data-utm-source':'zurichstay','data-utm-medium':'widget','data-aff-code':'a_aid','data-aff-value':'zurichstay',
       'data-aff-channel':'website','data-aff-data1':'car-rental','data-autocomplete':'on',
       'data-style-submit-bg-color':'#c9a66b','data-style-submit-font-color':'#0f172a',
-      'data-style-form-bg-color':'#0f172a','data-style-form-font-color':'#ffffff','data-style-title-color':'#ffffff',
+      'data-style-form-bg-color':'#ffffff','data-style-form-font-color':'#0f172a','data-style-title-color':'#0f172a',
       'data-style-submit-text':t[3],'data-title-text':t[1],'data-style_rounded_corners':'on',
-      'data-layout_benefits':'on','data-layout_description':'on','data-layout_description_text':t[2],
-      'data-layout_logo_style':'on dark','data-layout_powered_by':'on','data-layout_style_form_bg_color':'#0f172a',
-      'data-layout_title':'on','data-responsive':'on'};
+      'data-layout_benefits':'on','data-layout_description':'','data-layout_description_text':t[2],
+      'data-layout_logo_style':'on light','data-layout_powered_by':'on','data-layout_style_form_bg_color':'#ffffff',
+      'data-layout_title':'','data-responsive':'on'};
     for(var k in a) s.setAttribute(k,a[k]);
     s.async=true; box.appendChild(s);
   }
