@@ -1,5 +1,10 @@
 window.I18N = {
   de: {
+    "car.eyebrow": "Mobilität",
+    "car.title": "Mietwagen in Zürich",
+    "car.lead": "Ab Flughafen Zürich oder in der Stadt: Angebote von Sixt, Europcar, Hertz, Avis und lokalen Vermietern vergleichen und direkt online buchen.",
+    "car.cta": "Mietwagen vergleichen",
+    "car.note": "Partnerlink zu DiscoverCars. Für Sie ändert sich der Preis nicht – wir erhalten eine kleine Provision.",
     "foot.follow": "Folgen Sie uns",
     "partner.eyebrow": "Partner-Unterkunft",
     "partner.title": "Acasa Suites, Zürich Nord",
@@ -113,6 +118,11 @@ window.I18N = {
     "foot.bb": "Ein Projekt von <a href=\"https://bridgeandbuild.eu\" target=\"_blank\" rel=\"noopener\">Bridge &amp; Build</a>"
   },
   en: {
+    "car.eyebrow": "Getting around",
+    "car.title": "Car rental in Zurich",
+    "car.lead": "At Zurich Airport or in the city: compare offers from Sixt, Europcar, Hertz, Avis and local companies and book online.",
+    "car.cta": "Compare rental cars",
+    "car.note": "Partner link to DiscoverCars. Your price stays the same – we receive a small commission.",
     "foot.follow": "Follow us",
     "partner.eyebrow": "Partner accommodation",
     "partner.title": "Acasa Suites, Zurich North",
@@ -226,6 +236,11 @@ window.I18N = {
     "foot.bb": "A project of <a href=\"https://bridgeandbuild.eu\" target=\"_blank\" rel=\"noopener\">Bridge &amp; Build</a>"
   },
   uk: {
+    "car.eyebrow": "Транспорт",
+    "car.title": "Оренда авто в Цюриху",
+    "car.lead": "В аеропорту Цюриха або в місті: порівняйте пропозиції Sixt, Europcar, Hertz, Avis і місцевих компаній та забронюйте онлайн.",
+    "car.cta": "Порівняти авто",
+    "car.note": "Партнерське посилання на DiscoverCars. Ціна для вас не змінюється – ми отримуємо невелику комісію.",
     "foot.follow": "Ми в соцмережах",
     "partner.eyebrow": "Партнерське житло",
     "partner.title": "Acasa Suites, північ Цюриха",
@@ -339,6 +354,11 @@ window.I18N = {
     "foot.bb": "Проєкт <a href=\"https://bridgeandbuild.eu\" target=\"_blank\" rel=\"noopener\">Bridge &amp; Build</a>"
   },
   ru: {
+    "car.eyebrow": "Транспорт",
+    "car.title": "Аренда авто в Цюрихе",
+    "car.lead": "В аэропорту Цюриха или в городе: сравните предложения Sixt, Europcar, Hertz, Avis и местных компаний и забронируйте онлайн.",
+    "car.cta": "Сравнить авто",
+    "car.note": "Партнёрская ссылка на DiscoverCars. Цена для вас не меняется – мы получаем небольшую комиссию.",
     "foot.follow": "Мы в соцсетях",
     "partner.eyebrow": "Партнёрское жильё",
     "partner.title": "Acasa Suites, север Цюриха",
