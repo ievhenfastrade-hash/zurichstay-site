@@ -99,10 +99,10 @@
         <form class="qbar" action="/" method="get" aria-label="Apartment anfragen">
           <label><span data-i18n="q.from">Anreise</span><input type="date" name="anreise" required></label>
           <label><span data-i18n="q.to">Abreise</span><input type="date" name="abreise"></label>
-          <label><span data-i18n="q.persons">Personen</span><input type="number" name="personen" min="1" max="10" value="1" inputmode="numeric"></label>
-          <button class="btn btn-primary" type="submit"><span data-i18n="q.send">Apartment anfragen</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <div class="qstep"><span data-i18n="q.persons">Personen</span><div class="stepper"><button type="button" class="step" data-step="-1" aria-label="−">−</button><input type="number" name="personen" min="1" max="10" value="1" inputmode="numeric" aria-label="Personen"><button type="button" class="step" data-step="1" aria-label="+">+</button></div></div>
+          <button class="btn btn-primary" type="submit"><svg class="ico fill" aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="q.send">Per WhatsApp anfragen</span></button>
         </form>
-        <p class="qbar-alt"><span data-i18n="q.note">Kein Online-Buchungssystem: Wir prüfen Ihre Daten persönlich bei unseren Partnern.</span> <a href="https://wa.me/41798850239" target="_blank" rel="noopener">WhatsApp</a></p>
+        <p class="qbar-alt"><span data-i18n="q.note">Kein Online-Buchungssystem: Wir prüfen Ihre Daten persönlich bei unseren Partnern.</span> <a href="/#anfrage" data-i18n="q.form">Lieber per Formular</a></p>
         <ul class="hero-meta">
           <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.b4">Ab 1 Woche bis mehrere Monate</span></li>
           <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="hero.b3">Für Gäste kostenlos</span></li>
@@ -212,18 +212,6 @@
         <div class="card reveal d1"><h3 data-i18n="who.c2t">Geschäftsreisen &amp; Projekte</h3><p data-i18n="who.c2">Für Einsätze von einer Woche bis mehrere Monate – bequemer und oft günstiger als ein Hotel.</p></div>
         <div class="card reveal d2"><h3 data-i18n="who.c3t">Firmen</h3><p data-i18n="who.c3">Unterkünfte für Mitarbeitende auf Zeit – eine Ansprechperson, klare Abläufe.</p></div>
       </div>
-    </div>
-  </section>
-
-  <section class="section sand" id="mietwagen">
-    <div class="wrap">
-      <div class="head reveal">
-        <p class="eyebrow" data-i18n="car.eyebrow">Mobilität</p>
-        <h2 data-i18n="car.title">Mietwagen in Zürich</h2>
-        <p class="sub" data-i18n="car.lead">Ab Flughafen Zürich oder in der Stadt: Angebote von Sixt, Europcar, Hertz, Avis und lokalen Vermietern vergleichen und direkt online buchen.</p>
-      </div>
-      <p class="reveal" style="text-align:center;margin:0"><a class="btn btn-primary" href="https://www.discovercars.com/?a_aid=zurichstay" target="_blank" rel="sponsored noopener" data-i18n="car.cta">Mietwagen vergleichen</a> <a class="btn btn-line" href="/car-rental" data-i18n="car.more">Mehr zum Mietwagen</a></p>
-      <p class="after reveal" data-i18n="car.note">Partnerlink zu DiscoverCars. Für Sie ändert sich der Preis nicht – wir erhalten eine kleine Provision.</p>
     </div>
   </section>
 
