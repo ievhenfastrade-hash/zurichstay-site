@@ -94,7 +94,7 @@
         <form class="qbar" action="/" method="get" aria-label="Apartment anfragen">
           <label><span data-i18n="q.from">Anreise</span><input type="date" name="anreise" required></label>
           <label><span data-i18n="q.to">Abreise</span><input type="date" name="abreise"></label>
-          <label><span data-i18n="q.persons">Personen</span><input type="number" name="personen" min="1" max="10" value="1" inputmode="numeric"></label>
+          <div class="qstep"><span data-i18n="q.persons">Personen</span><div class="stepper"><button type="button" class="step" data-step="-1" aria-label="−">−</button><input type="number" name="personen" min="1" max="10" value="1" inputmode="numeric" aria-label="Personen"><button type="button" class="step" data-step="1" aria-label="+">+</button></div></div>
           <button class="btn btn-primary" type="submit"><svg class="ico fill" aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="q.send">Per WhatsApp anfragen</span></button>
         </form>
         <p class="qbar-alt"><span data-i18n="q.note">Kein Online-Buchungssystem: Wir prüfen Ihre Daten persönlich bei unseren Partnern.</span> <a href="/#anfrage" data-i18n="q.form">Lieber per Formular</a></p>

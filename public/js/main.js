@@ -133,6 +133,13 @@
     var t = document.getElementById('anfrage'); if (t) t.scrollIntoView();
   }
 
+  if (form && form.elements.anreise && form.elements.abreise) {
+    var fa = form.elements.anreise, fb = form.elements.abreise;
+    fa.addEventListener('change', function () {
+      fb.min = nextDay(fa.value); if (fb.value && fb.value <= fa.value) fb.value = '';
+      if (fa.value && !fb.value) setTimeout(function () { fb.focus(); try { fb.showPicker(); } catch (err) {} }, 50);
+    });
+  }
   // Quick bar: dates and guests go straight to WhatsApp with a ready-made message
   var WA_NUMBER = '41798850239';
   var WA_TEXT = {
@@ -142,12 +149,30 @@
     ru: ['Здравствуйте, ZurichStay! Я хочу забронировать апартаменты в Цюрихе', 'с {a} по {b}', 'с {a}', 'гостей: {n}']
   };
   function dmy(v) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? m[3] + '.' + m[2] + '.' + m[1] : ''; }
+  function nextDay(v) { if (!v) return ''; var d = new Date(v + 'T12:00:00'); d.setDate(d.getDate() + 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function localToday() { var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
   document.querySelectorAll('.qbar').forEach(function (q) {
     var today = localToday();
     var from = q.elements.anreise, to = q.elements.abreise;
     q.querySelectorAll('input[type="date"]').forEach(function (i) { i.min = today; });
-    if (from && to) from.addEventListener('change', function () { to.min = from.value || today; if (to.value && to.value < from.value) to.value = ''; });
+    if (from && to) from.addEventListener('change', function () {
+      to.min = nextDay(from.value) || today;
+      if (to.value && to.value <= from.value) to.value = '';
+      if (from.value && !to.value) {
+        // jump straight to the departure date and open its calendar where the browser allows it
+        setTimeout(function () { to.focus(); try { to.showPicker(); } catch (err) {} }, 50);
+      }
+    });
+    var ppl = q.elements.personen;
+    if (ppl) {
+      var steps = q.querySelectorAll('.step');
+      var sync = function () {
+        var v = Math.min(10, Math.max(1, parseInt(ppl.value, 10) || 1)); ppl.value = v;
+        steps.forEach(function (s) { s.disabled = (s.dataset.step < 0 && v <= 1) || (s.dataset.step > 0 && v >= 10); });
+      };
+      steps.forEach(function (s) { s.addEventListener('click', function () { ppl.value = (parseInt(ppl.value, 10) || 1) + Number(s.dataset.step); sync(); }); });
+      ppl.addEventListener('change', sync); sync();
+    }
     q.addEventListener('submit', function (e) {
       e.preventDefault();
       var t = WA_TEXT[document.documentElement.lang] || WA_TEXT.de;
