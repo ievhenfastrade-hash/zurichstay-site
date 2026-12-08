@@ -133,18 +133,31 @@
     var t = document.getElementById('anfrage'); if (t) t.scrollIntoView();
   }
 
+  // Quick bar: dates and guests go straight to WhatsApp with a ready-made message
+  var WA_NUMBER = '41798850239';
+  var WA_TEXT = {
+    de: ['Hallo ZurichStay, ich möchte ein Apartment in Zürich reservieren', 'vom {a} bis {b}', 'ab {a}', '{n} Person(en)'],
+    en: ['Hello ZurichStay, I would like to book an apartment in Zurich', 'from {a} to {b}', 'from {a}', '{n} guest(s)'],
+    uk: ['Вітаю, ZurichStay! Я хочу забронювати апартаменти в Цюриху', 'з {a} по {b}', 'з {a}', 'гостей: {n}'],
+    ru: ['Здравствуйте, ZurichStay! Я хочу забронировать апартаменты в Цюрихе', 'с {a} по {b}', 'с {a}', 'гостей: {n}']
+  };
+  function dmy(v) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || ''); return m ? m[3] + '.' + m[2] + '.' + m[1] : ''; }
+  function localToday() { var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
   document.querySelectorAll('.qbar').forEach(function (q) {
-    var today = new Date().toISOString().slice(0, 10);
+    var today = localToday();
+    var from = q.elements.anreise, to = q.elements.abreise;
     q.querySelectorAll('input[type="date"]').forEach(function (i) { i.min = today; });
-    if (!form) return; // on other pages the bar submits to the home page request form
+    if (from && to) from.addEventListener('change', function () { to.min = from.value || today; if (to.value && to.value < from.value) to.value = ''; });
     q.addEventListener('submit', function (e) {
       e.preventDefault();
-      var v = {};
-      Array.prototype.forEach.call(q.elements, function (el) { if (el.name) v[el.name] = el.value; });
-      fill(v);
-      var t = document.getElementById('anfrage');
-      if (t) t.scrollIntoView({ behavior: 'smooth' });
-      var n = form.elements.name; if (n) setTimeout(function () { n.focus({ preventScroll: true }); }, 600);
+      var t = WA_TEXT[document.documentElement.lang] || WA_TEXT.de;
+      var a = dmy(from && from.value), b = dmy(to && to.value);
+      var n = Math.max(1, parseInt(q.elements.personen && q.elements.personen.value, 10) || 1);
+      var parts = [t[0] + ':', (b ? t[1] : t[2]).replace('{a}', a).replace('{b}', b) + ',', t[3].replace('{n}', n) + '.'];
+      var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(parts.join(' '));
+      if (typeof window.gtag === 'function') window.gtag('event', 'whatsapp_quick_request', { persons: n });
+      var w = window.open(url, '_blank', 'noopener');
+      if (!w) location.href = url;
     });
   });
 })();

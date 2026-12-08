@@ -3,7 +3,7 @@
 var A = {
 de: {
 "nav.apts": "Apartments", "nav.car": "Mietwagen", "nav.svc": "Services", "nav.menu": "Menü",
-"q.from": "Anreise", "q.to": "Abreise", "q.persons": "Personen", "q.send": "Apartment anfragen",
+"q.from": "Anreise", "q.to": "Abreise", "q.persons": "Personen", "q.send": "Per WhatsApp anfragen", "q.form": "Lieber per Formular",
 "q.alt": "Lieber direkt?", "q.note": "Kein Online-Buchungssystem: Wir prüfen Ihre Daten persönlich bei unseren Partnern.",
 "svch.eyebrow": "Alles für Ihren Aufenthalt", "svch.title": "Wohnen, Mobilität und Hilfe vor Ort",
 "svch.lead": "Im Mittelpunkt steht Ihr Apartment. Auf Wunsch organisieren wir auch Mietwagen, Transfer und weitere Services.",
@@ -122,7 +122,7 @@ de: {
 },
 en: {
 "nav.apts": "Apartments", "nav.car": "Car rental", "nav.svc": "Services", "nav.menu": "Menu",
-"q.from": "Arrival", "q.to": "Departure", "q.persons": "Guests", "q.send": "Request an apartment",
+"q.from": "Arrival", "q.to": "Departure", "q.persons": "Guests", "q.send": "Request via WhatsApp", "q.form": "Prefer the form",
 "q.alt": "Prefer to chat?", "q.note": "Not an online booking system: we check your dates personally with our partners.",
 "svch.eyebrow": "Everything for your stay", "svch.title": "Living, mobility and help on site",
 "svch.lead": "Your apartment comes first. On request we also arrange a rental car, transfers and other services.",
@@ -241,7 +241,7 @@ en: {
 },
 uk: {
 "nav.apts": "Апартаменти", "nav.car": "Оренда авто", "nav.svc": "Послуги", "nav.menu": "Меню",
-"q.from": "Заїзд", "q.to": "Виїзд", "q.persons": "Гостей", "q.send": "Запит на апартаменти",
+"q.from": "Заїзд", "q.to": "Виїзд", "q.persons": "Гостей", "q.send": "Запит у WhatsApp", "q.form": "Краще через форму",
 "q.alt": "Зручніше написати?", "q.note": "Це не онлайн-бронювання: ми особисто перевіряємо ваші дати в партнерів.",
 "svch.eyebrow": "Усе для вашого перебування", "svch.title": "Житло, транспорт і допомога на місці",
 "svch.lead": "Головне – ваші апартаменти. За бажанням організуємо також авто, трансфер та інші послуги.",
@@ -360,7 +360,7 @@ uk: {
 },
 ru: {
 "nav.apts": "Апартаменты", "nav.car": "Аренда авто", "nav.svc": "Услуги", "nav.menu": "Меню",
-"q.from": "Заезд", "q.to": "Выезд", "q.persons": "Гостей", "q.send": "Запросить апартаменты",
+"q.from": "Заезд", "q.to": "Выезд", "q.persons": "Гостей", "q.send": "Запросить в WhatsApp", "q.form": "Лучше через форму",
 "q.alt": "Удобнее написать?", "q.note": "Это не онлайн-бронирование: мы лично проверяем ваши даты у партнёров.",
 "svch.eyebrow": "Всё для вашего пребывания", "svch.title": "Жильё, транспорт и помощь на месте",
 "svch.lead": "Главное – ваши апартаменты. По желанию организуем также авто, трансфер и другие услуги.",
