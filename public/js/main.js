@@ -137,7 +137,6 @@
     var fa = form.elements.anreise, fb = form.elements.abreise;
     fa.addEventListener('change', function () {
       fb.min = nextDay(fa.value); if (fb.value && fb.value <= fa.value) fb.value = '';
-      if (fa.value && !fb.value) setTimeout(function () { fb.focus(); try { fb.showPicker(); } catch (err) {} }, 50);
     });
   }
   // Quick bar: dates and guests go straight to WhatsApp with a ready-made message
@@ -158,10 +157,6 @@
     if (from && to) from.addEventListener('change', function () {
       to.min = nextDay(from.value) || today;
       if (to.value && to.value <= from.value) to.value = '';
-      if (from.value && !to.value) {
-        // jump straight to the departure date and open its calendar where the browser allows it
-        setTimeout(function () { to.focus(); try { to.showPicker(); } catch (err) {} }, 50);
-      }
     });
     var ppl = q.elements.personen;
     if (ppl) {
