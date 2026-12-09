@@ -2,6 +2,7 @@
 (function () {
 var A = {
 "de": {
+"ab.ventures": "Auch Gründer von <a href=\"https://bridgeandbuild.ch\" target=\"_blank\" rel=\"noopener\">Bridge &amp; Build</a> und Mitgründer von <a href=\"https://crystalclean.group\" target=\"_blank\" rel=\"noopener\">Crystal Clean</a>",
 "meta.about": "Über uns – Johan Erni, Gründer | ZurichStay",
 "meta.firmen": "Firmenunterkünfte Zürich für HR & Relocation | ZurichStay",
 "meta.oerlikon": "Möblierte Apartments in Oerlikon & Zürich Nord | ZurichStay",
@@ -74,6 +75,7 @@ var A = {
 "fk.t.cta": "Transferpreise"
 },
 "en": {
+"ab.ventures": "Also founder of <a href=\"https://bridgeandbuild.ch\" target=\"_blank\" rel=\"noopener\">Bridge &amp; Build</a> and co-founder of <a href=\"https://crystalclean.group\" target=\"_blank\" rel=\"noopener\">Crystal Clean</a>",
 "meta.about": "About us – Johan Erni, founder | ZurichStay",
 "meta.firmen": "Corporate housing in Zurich for HR & relocation | ZurichStay",
 "meta.oerlikon": "Furnished apartments in Oerlikon & Zurich North | ZurichStay",
@@ -146,6 +148,7 @@ var A = {
 "fk.t.cta": "Transfer prices"
 },
 "uk": {
+"ab.ventures": "Також засновник <a href=\"https://bridgeandbuild.ch\" target=\"_blank\" rel=\"noopener\">Bridge &amp; Build</a> і співзасновник <a href=\"https://crystalclean.group\" target=\"_blank\" rel=\"noopener\">Crystal Clean</a>",
 "meta.about": "Про нас – Johan Erni, засновник | ZurichStay",
 "meta.firmen": "Житло для співробітників у Цюриху для HR і релокації | ZurichStay",
 "meta.oerlikon": "Мебльовані апартаменти в Ерлікон і Північному Цюриху | ZurichStay",
@@ -218,6 +221,7 @@ var A = {
 "fk.t.cta": "Ціни на трансфер"
 },
 "ru": {
+"ab.ventures": "Также основатель <a href=\"https://bridgeandbuild.ch\" target=\"_blank\" rel=\"noopener\">Bridge &amp; Build</a> и сооснователь <a href=\"https://crystalclean.group\" target=\"_blank\" rel=\"noopener\">Crystal Clean</a>",
 "meta.about": "О нас – Johan Erni, основатель | ZurichStay",
 "meta.firmen": "Жильё для сотрудников в Цюрихе для HR и релокации | ZurichStay",
 "meta.oerlikon": "Меблированные апартаменты в Эрликоне и Северном Цюрихе | ZurichStay",
