@@ -2,6 +2,8 @@
 (function () {
 var A = {
 "de": {
+"promo.badge": "Bis 31.01.2027",
+"promo.h": "Flughafentransfer <em>geschenkt</em>",
 "op6.t": "Nichts Passendes dabei?",
 "op6.p": "Nennen Sie uns Daten, Budget und Gegend. Wir fragen alle Partner an und senden Ihnen 2–3 Vorschläge, meist innert 24 Stunden.",
 "op6.cta": "Anfrage senden",
@@ -132,6 +134,8 @@ var A = {
 "fk.t.cta": "Transferpreise"
 },
 "en": {
+"promo.badge": "Until 31 January 2027",
+"promo.h": "Free airport <em>transfer</em>",
 "op6.t": "Nothing that fits?",
 "op6.p": "Tell us your dates, budget and area. We ask all partners and send you 2–3 options, usually within 24 hours.",
 "op6.cta": "Send a request",
@@ -262,6 +266,8 @@ var A = {
 "fk.t.cta": "Transfer prices"
 },
 "uk": {
+"promo.badge": "До 31.01.2027",
+"promo.h": "Трансфер з аеропорту <em>в подарунок</em>",
 "op6.t": "Нічого не підійшло?",
 "op6.p": "Назвіть дати, бюджет і район. Ми запитаємо всіх партнерів і надішлемо 2–3 варіанти, зазвичай протягом 24 годин.",
 "op6.cta": "Надіслати запит",
@@ -392,6 +398,8 @@ var A = {
 "fk.t.cta": "Ціни на трансфер"
 },
 "ru": {
+"promo.badge": "До 31.01.2027",
+"promo.h": "Трансфер из аэропорта <em>в подарок</em>",
 "op6.t": "Ничего не подошло?",
 "op6.p": "Назовите даты, бюджет и район. Мы запросим всех партнёров и пришлём 2–3 варианта, обычно в течение 24 часов.",
 "op6.cta": "Отправить заявку",
