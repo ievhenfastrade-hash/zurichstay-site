@@ -6,7 +6,7 @@
   var fixed = document.documentElement.getAttribute('data-fixed-lang');
 
   function pickLang() {
-    if (fixed && supported.indexOf(fixed) > -1) return fixed;
+    if (fixed && dict[fixed]) return fixed;
     var q = new URLSearchParams(location.search).get('lang');
     if (q && supported.indexOf(q) > -1) return q;
     try {
@@ -51,7 +51,7 @@
   }
 
   // Language switcher as a dropdown: one globe button, the languages open below it.
-  var NAMES = { de: 'Deutsch', en: 'English', uk: 'Українська', ru: 'Русский' };
+  var NAMES = { de: 'Deutsch', en: 'English', uk: 'Українська', ru: 'Русский', ja: '日本語', zh: '中文' };
   var langNav = document.querySelector('.lang');
   if (langNav) {
     var menu = document.createElement('div');
