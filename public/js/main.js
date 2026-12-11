@@ -2,7 +2,11 @@
   var dict = window.I18N || {};
   var supported = ['de', 'en', 'uk', 'ru'];
 
+  // Static landing pages (/en/..., /de/...) carry their language in the markup.
+  var fixed = document.documentElement.getAttribute('data-fixed-lang');
+
   function pickLang() {
+    if (fixed && supported.indexOf(fixed) > -1) return fixed;
     var q = new URLSearchParams(location.search).get('lang');
     if (q && supported.indexOf(q) > -1) return q;
     try {
@@ -18,7 +22,7 @@
   function apply(lang) {
     var t = dict[lang] || dict.de;
     document.documentElement.lang = lang;
-    if (t['meta.title']) document.title = t['meta.title'];
+    if (t['meta.title'] && !fixed) document.title = t['meta.title'];
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var v = t[el.getAttribute('data-i18n')];
       if (v != null) el.textContent = v;
@@ -48,6 +52,8 @@
     b.addEventListener('click', function () {
       var l = b.getAttribute('data-lang');
       try { localStorage.setItem('zs-lang-chosen', l); } catch (e) {}
+      var href = b.getAttribute('data-href');
+      if (href) { location.href = href; return; }
       apply(l);
     });
   });

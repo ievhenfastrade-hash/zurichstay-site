@@ -2,6 +2,9 @@
 (function () {
 var A = {
 "de": {
+"promo.t": "Flughafentransfer geschenkt",
+"promo.p": "Buchen Sie bis 31.01.2027 ein Apartment ab 1 Monat – wir holen Sie am Flughafen Zürich ab und bringen Sie kostenlos zu Ihrer Unterkunft.",
+"promo.n": "Ein Transfer pro Buchung, Flughafen Zürich bis zum Apartment, bis 4 Personen. Gültig für Buchungen über ZurichStay bei teilnehmenden Partnern.",
 "ab.ventures": "Auch Gründer von <a href=\"https://bridgeandbuild.ch\" target=\"_blank\" rel=\"noopener\">Bridge &amp; Build</a> und Mitgründer von <a href=\"https://crystalclean.group\" target=\"_blank\" rel=\"noopener\">Crystal Clean</a>",
 "meta.about": "Über uns – Johan Erni, Gründer | ZurichStay",
 "meta.firmen": "Firmenunterkünfte Zürich für HR & Relocation | ZurichStay",
@@ -75,6 +78,9 @@ var A = {
 "fk.t.cta": "Transferpreise"
 },
 "en": {
+"promo.t": "Free airport transfer",
+"promo.p": "Book an apartment for 1 month or longer by 31 January 2027 and we will pick you up at Zurich Airport and take you to your new home free of charge.",
+"promo.n": "One transfer per booking, Zurich Airport to your apartment, up to 4 guests. Valid for bookings made through ZurichStay at participating partners.",
 "ab.ventures": "Also founder of <a href=\"https://bridgeandbuild.ch\" target=\"_blank\" rel=\"noopener\">Bridge &amp; Build</a> and co-founder of <a href=\"https://crystalclean.group\" target=\"_blank\" rel=\"noopener\">Crystal Clean</a>",
 "meta.about": "About us – Johan Erni, founder | ZurichStay",
 "meta.firmen": "Corporate housing in Zurich for HR & relocation | ZurichStay",
@@ -148,6 +154,9 @@ var A = {
 "fk.t.cta": "Transfer prices"
 },
 "uk": {
+"promo.t": "Трансфер з аеропорту в подарунок",
+"promo.p": "Забронюйте апартаменти від 1 місяця до 31.01.2027 – ми зустрінемо вас в аеропорту Цюриха і безкоштовно відвеземо до житла.",
+"promo.n": "Один трансфер на бронювання, аеропорт Цюриха – апартаменти, до 4 осіб. Діє для бронювань через ZurichStay у партнерів, що беруть участь в акції.",
 "ab.ventures": "Також засновник <a href=\"https://bridgeandbuild.ch\" target=\"_blank\" rel=\"noopener\">Bridge &amp; Build</a> і співзасновник <a href=\"https://crystalclean.group\" target=\"_blank\" rel=\"noopener\">Crystal Clean</a>",
 "meta.about": "Про нас – Johan Erni, засновник | ZurichStay",
 "meta.firmen": "Житло для співробітників у Цюриху для HR і релокації | ZurichStay",
@@ -221,6 +230,9 @@ var A = {
 "fk.t.cta": "Ціни на трансфер"
 },
 "ru": {
+"promo.t": "Трансфер из аэропорта в подарок",
+"promo.p": "Забронируйте апартаменты от 1 месяца до 31.01.2027 – мы встретим вас в аэропорту Цюриха и бесплатно отвезём к жилью.",
+"promo.n": "Один трансфер на бронь, аэропорт Цюриха – апартаменты, до 4 человек. Действует для броней через ZurichStay у партнёров, участвующих в акции.",
 "ab.ventures": "Также основатель <a href=\"https://bridgeandbuild.ch\" target=\"_blank\" rel=\"noopener\">Bridge &amp; Build</a> и сооснователь <a href=\"https://crystalclean.group\" target=\"_blank\" rel=\"noopener\">Crystal Clean</a>",
 "meta.about": "О нас – Johan Erni, основатель | ZurichStay",
 "meta.firmen": "Жильё для сотрудников в Цюрихе для HR и релокации | ZurichStay",
