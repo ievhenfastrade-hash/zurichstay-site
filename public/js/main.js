@@ -39,16 +39,48 @@
       var v = t[el.getAttribute('data-i18n-alt')];
       if (v != null) el.setAttribute('alt', v);
     });
-    document.querySelectorAll('.lang button').forEach(function (b) {
+    document.querySelectorAll('.lang button[data-lang]').forEach(function (b) {
       var on = b.getAttribute('data-lang') === lang;
       b.classList.toggle('active', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     var f = document.getElementById('f-lang');
     if (f) f.value = lang;
+    var tg = document.querySelector('.lang-toggle span');
+    if (tg) tg.textContent = lang === 'uk' ? 'UA' : lang.toUpperCase();
   }
 
-  document.querySelectorAll('.lang button').forEach(function (b) {
+  // Language switcher as a dropdown: one globe button, the languages open below it.
+  var NAMES = { de: 'Deutsch', en: 'English', uk: 'Українська', ru: 'Русский' };
+  var langNav = document.querySelector('.lang');
+  if (langNav) {
+    var menu = document.createElement('div');
+    menu.className = 'lang-menu';
+    Array.prototype.slice.call(langNav.querySelectorAll('button[data-lang]')).forEach(function (b) {
+      b.textContent = NAMES[b.getAttribute('data-lang')] || b.textContent;
+      menu.appendChild(b);
+    });
+    var toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'lang-toggle';
+    toggle.setAttribute('aria-haspopup', 'true');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Language');
+    toggle.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg><span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+    langNav.appendChild(toggle);
+    langNav.appendChild(menu);
+    langNav.classList.add('lang-dd');
+    var setOpen = function (on) {
+      langNav.classList.toggle('open', on);
+      toggle.setAttribute('aria-expanded', on ? 'true' : 'false');
+    };
+    toggle.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!langNav.classList.contains('open')); });
+    menu.addEventListener('click', function () { setOpen(false); });
+    document.addEventListener('click', function (e) { if (!langNav.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+  }
+
+  document.querySelectorAll('.lang button[data-lang]').forEach(function (b) {
     b.addEventListener('click', function () {
       var l = b.getAttribute('data-lang');
       try { localStorage.setItem('zs-lang-chosen', l); } catch (e) {}

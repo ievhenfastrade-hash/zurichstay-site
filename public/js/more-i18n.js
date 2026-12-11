@@ -2,6 +2,7 @@
 (function () {
 var A = {
 "de": {
+"promo.alt": "Flughafen Zürich",
 "promo.badge": "Bis 31.01.2027",
 "promo.h": "Flughafentransfer <em>geschenkt</em>",
 "op6.t": "Nichts Passendes dabei?",
@@ -134,6 +135,7 @@ var A = {
 "fk.t.cta": "Transferpreise"
 },
 "en": {
+"promo.alt": "Zurich Airport",
 "promo.badge": "Until 31 January 2027",
 "promo.h": "Free airport <em>transfer</em>",
 "op6.t": "Nothing that fits?",
@@ -266,6 +268,7 @@ var A = {
 "fk.t.cta": "Transfer prices"
 },
 "uk": {
+"promo.alt": "Аеропорт Цюриха",
 "promo.badge": "До 31.01.2027",
 "promo.h": "Трансфер з аеропорту <em>в подарунок</em>",
 "op6.t": "Нічого не підійшло?",
@@ -398,6 +401,7 @@ var A = {
 "fk.t.cta": "Ціни на трансфер"
 },
 "ru": {
+"promo.alt": "Аэропорт Цюриха",
 "promo.badge": "До 31.01.2027",
 "promo.h": "Трансфер из аэропорта <em>в подарок</em>",
 "op6.t": "Ничего не подошло?",
