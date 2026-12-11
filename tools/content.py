@@ -144,3 +144,26 @@ NAV = {
  'ja': {'nav.apts':'アパートメント','nav.car':'レンタカー','nav.svc':'サービス','nav.areas':'エリア','nav.faq':'よくあるご質問','nav.request':'お問い合わせ','foot.tag':'チューリッヒの家具付き一時滞在先。','foot.note':'ZurichStayは第三者が運営する宿泊施設をご紹介しており、貸主ではありません。','foot.follow':'フォローする','foot.contact':'お問い合わせ先','foot.more':'その他','foot.apts':'アパートメント','foot.car':'レンタカー','foot.svc':'サービス','foot.firmen':'法人のお客様','foot.about':'私たちについて','foot.imp':'運営者情報','foot.priv':'プライバシーポリシー','foot.photos':'写真：Unsplash','cta.request':'お問い合わせ（無料）'},
  'zh': {'nav.apts':'公寓','nav.car':'租车','nav.svc':'服务','nav.areas':'区域','nav.faq':'常见问题','nav.request':'咨询','foot.tag':'苏黎世家具齐全的短期住所。','foot.note':'ZurichStay为您介绍第三方运营的住宿，并非房东。','foot.follow':'关注我们','foot.contact':'联系方式','foot.more':'更多','foot.apts':'公寓','foot.car':'租车','foot.svc':'服务','foot.firmen':'企业客户','foot.about':'关于我们','foot.imp':'法律信息','foot.priv':'隐私政策','foot.photos':'图片：Unsplash','cta.request':'免费咨询'},
 }
+
+# --- US relocation page (English only) ---
+PAGES['us'] = dict(img='area-city.webp', gegend='', slug=dict(en='moving-to-zurich-from-the-us'),
+  en=dict(title='Moving to Zurich from the US: Temporary Housing for Your First Months | ZurichStay',
+   desc='Relocating from the United States to Zurich? We find a furnished serviced apartment for your first months: clear prices, a personal contact in English, and an answer on address registration before you book.',
+   h1='Moving to Zurich from the US: a furnished home for your first months',
+   lead='You have the job offer and a start date. What you do not have yet is a Swiss address, a Swiss credit record or time for weeks of viewings. We find you a furnished apartment so you can land, register and start work.',
+   why=['US professionals joining a company in Zurich on a B or L permit','Families relocating with children who need space from the first day','Executives whose employer covers temporary housing','HR and mobility teams arranging arrival housing for US hires'],
+   body='A regular Swiss lease usually comes with a deposit of up to three months’ rent, and most landlords ask for an extract from the Swiss debt enforcement register, which newcomers cannot provide yet. A serviced apartment from a professional operator bridges that gap. You also need an address quickly: you are expected to register with your commune within 14 days of arrival. Tell us your dates, budget and preferred area. We ask our partner operators and send you options, usually within 24 hours, and tell you for each one whether address registration is possible.',
+   faq=[('Do I need a Swiss credit record to rent?','For a regular lease, landlords usually ask for an extract from the debt enforcement register. Requirements for serviced apartments differ by operator, and we tell you what each one asks for before you book.'),
+        ('Can I register my address (Anmeldung) at the apartment?','It depends on the operator and the length of stay. Tell us that you need it and we check it with the operator before we send you an option.'),
+        ('My employer pays for temporary housing. Who issues the invoice?','The contract and the invoice come from the apartment operator. Tell us which billing details your employer needs and we pass them on.'),
+        ('What does it cost?','The search is free for guests. Studios start at about CHF 1,750 per month; larger apartments and suites cost more. You see the final price before you book.'),
+        ('Can you pick us up at Zurich Airport?','Yes. If you book for 1 month or longer by 31 January 2027 at a participating partner, one airport transfer is free. Otherwise a transfer costs from CHF 60 at a fixed price.')]))
+
+PAGES['us']['en']['path']=dict(eyebrow='Arrival & permit guidance',
+  h='From your first address to a Swiss passport',
+  lead='A move does not end at the airport. We guide you through the paperwork of your first weeks, and we stay at your side for the years that follow.',
+  steps=[('Weeks 1–2','Arrival','Registration with your commune, the appointment for your residence permit, health insurance. We prepare your checklist, book the appointments and come with you if you wish.'),
+         ('Year 1','Settling in','Renewal dates, documents for your family, the move from a temporary apartment to a long-term home. You always know what is due next.'),
+         ('From year 5','Permanent residence','US citizens can usually be considered for the C permit after five years of uninterrupted residence. We tell you early what counts: language, integration, a clean record.'),
+         ('From year 10','Swiss citizenship','With ten years of residence and a C permit you can apply for ordinary naturalisation. By then you will know the way, and so will we.')],
+  note='Personal guidance in English, German, Ukrainian or Russian: CHF 300 per hour. We are not a law firm and do not give legal advice. Every permit is decided by the authorities.')

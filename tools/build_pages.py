@@ -36,15 +36,30 @@ def page(key,l):
     hd=localize(header,l)
     extra=''.join('<button type="button" data-lang="%s" aria-label="%s">%s</button>'%(x,LBL[x][1],LBL[x][0]) for x in langs(key) if x in ASIA)
     hd=hd.replace('aria-label="Русский">RU</button>','aria-label="Русский">RU</button>'+extra)
+    if len(langs(key))==1: hd=re.sub(r'<nav class="lang".*?</nav>','',hd,flags=re.S)   # single-language page: no switcher
     for x in langs(key):   # language buttons lead to the sibling page
         hd=hd.replace('data-lang="%s"'%x,'data-lang="%s" data-href="%s"'%(x,url(key,x)+('?lang=de' if PAGES[key]['slug'][x] is None else '')))
     cta='/?lang=%s%s#anfrage'%(q(l),('&gegend='+P['gegend'].replace(' ','%20')) if P['gegend'] else '')
     hd=hd.replace('href="/?lang=%s#anfrage"'%q(l),'href="%s"'%cta)
     ft=localize(footer,l).replace('href="/?lang=%s#anfrage"'%q(l),'href="%s"'%cta)
     faq_ld=json.dumps({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in T['faq']]},ensure_ascii=False)
-    others=[k for k in PAGES if k!=key]
     ll=l if l in L else 'en'
+    others=[k for k in PAGES if k!=key and ll in PAGES[k]['slug']]
     note=('        <p class="lp-note">%s</p>\n'%e(T['note'])) if T.get('note') else ''
+    path=''
+    if T.get('path'):
+        PT=T['path']
+        steps=''.join('        <li class="reveal"><span class="path-when">%s</span><h3>%s</h3><p>%s</p></li>\n'%(e(w),e(h),e(t)) for w,h,t in PT['steps'])
+        path='''  <section class="section navy path-sec">
+    <div class="wrap">
+      <div class="head center reveal"><p class="eyebrow">%s</p><h2>%s</h2><p class="path-lead">%s</p></div>
+      <ol class="path">
+%s      </ol>
+      <p class="path-note reveal">%s</p>
+    </div>
+  </section>
+
+'''%(e(PT['eyebrow']),e(PT['h']),e(PT['lead']),steps,e(PT['note']))
     asia='<script src="/js/asia-i18n.js"></script>\n' if l in ASIA else ''
     links=''.join('<li><a href="%s">%s</a></li>'%(url(k,ll)+('?lang=de' if PAGES[k]['slug'][ll] is None else ''),e((PAGES[k][ll]['h1'] if ll in PAGES[k] else 'Möblierte Apartments am Flughafen Zürich'))) for k in others)
     return f'''<!DOCTYPE html>
@@ -121,7 +136,7 @@ def page(key,l):
     </div>
   </section>
 
-  <section class="section sand">
+{path}  <section class="section sand">
     <div class="wrap">
       <div class="head center reveal"><h2>{e(U['faq'])}</h2></div>
       <div class="faq reveal">

@@ -592,3 +592,15 @@ a.area{text-decoration:none}
 .lang .lang-menu button:hover{background:var(--cream)}
 .lang .lang-menu button.active{background:var(--coral-soft)!important;color:var(--navy)!important}
 .lp-note{margin-top:12px;font-size:14.5px;color:rgba(255,255,255,.85)}
+.nav a{white-space:nowrap}
+.path-sec{background:var(--navy);color:#fff}
+.path-sec .head h2{color:#fff}
+.path-sec .eyebrow{color:var(--gold,#c9a45c);letter-spacing:.14em;text-transform:uppercase;font-size:13px;font-weight:600;margin-bottom:12px}
+.path-lead{max-width:640px;margin:16px auto 0;color:rgba(255,255,255,.78);line-height:1.65}
+.path{list-style:none;margin:44px 0 0;padding:0;display:grid;gap:18px}
+.path li{position:relative;padding:26px 24px;border-radius:var(--r-lg);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+.path-when{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold,#c9a45c)}
+.path h3{margin:10px 0 8px;font-size:21px;color:#fff}
+.path p{font-size:15px;line-height:1.6;color:rgba(255,255,255,.78)}
+.path-note{margin:30px auto 0;max-width:720px;text-align:center;font-size:14px;line-height:1.6;color:rgba(255,255,255,.6)}
+@media(min-width:900px){.path{grid-template-columns:repeat(4,1fr)}.path li:not(:last-child)::after{content:"";position:absolute;top:38px;right:-14px;width:10px;height:1px;background:var(--gold,#c9a45c)}}
