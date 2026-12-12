@@ -166,4 +166,4 @@ PAGES['us']['en']['path']=dict(eyebrow='Arrival & permit guidance',
          ('Year 1','Settling in','Renewal dates, documents for your family, the move from a temporary apartment to a long-term home. You always know what is due next.'),
          ('From year 5','Permanent residence','US citizens can usually be considered for the C permit after five years of uninterrupted residence. We tell you early what counts: language, integration, a clean record.'),
          ('From year 10','Swiss citizenship','With ten years of residence and a C permit you can apply for ordinary naturalisation. By then you will know the way, and so will we.')],
-  note='Personal guidance in English, German, Ukrainian or Russian: CHF 300 per hour. We are not a law firm and do not give legal advice. Every permit is decided by the authorities.')
+  note='Personal guidance in English, German, Ukrainian or Russian: CHF 300 per hour. Where a matter calls for a lawyer, we introduce you to independent attorneys we work with in the cantons of Zurich and Aargau. We are not a law firm ourselves, and every permit is decided by the authorities.')
