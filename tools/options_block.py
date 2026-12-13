@@ -13,7 +13,7 @@ T={
  'tr.eyebrow':'Sicher buchen','tr.title':'So sind Sie geschützt','tr.c1t':'Nur professionelle Anbieter','tr.c1':'Wir vermitteln Apartments von Firmen mit Adresse, Rezeption oder Self-Check-in – keine Privatinserate.',
  'tr.c2t':'Keine Vorauszahlung für die Suche','tr.c2':'Die Suche ist kostenlos. Sie zahlen erst, wenn Sie die schriftliche Buchungsbestätigung des Anbieters haben.',
  'tr.c3t':'Klare Bedingungen vor der Buchung','tr.c3':'Endpreis, Kaution, Mindestdauer und ob die Anmeldung möglich ist: Sie wissen es, bevor Sie zusagen.',
- 'tr.c4t':'Eine Person, die Sie erreichen','tr.c4':'Johan Erni begleitet Sie persönlich bis zum Einzug – per E-Mail, Telefon, WhatsApp oder Telegram.'},
+ 'tr.c4t':'Eine Person, die Sie erreichen','tr.c4':'Ievhen Bondarew begleitet Sie persönlich bis zum Einzug – per E-Mail, Telefon, WhatsApp oder Telegram.'},
 'en':{'op.eyebrow':'Current options','op.title':'Apartments with open prices','op.lead':'A selection from our partners. We check availability for your dates personally.',
  'op.sym':'Sample image','op.reg':'Address registration','op.cta':'Ask for my dates',
  'op1.t':'Acasa Suites · Studio Suite','op1.a':'Zurich Oerlikon','op1.f1':'Hotel apartment with kitchenette','op1.f2':'Gym and spa included','op1.f3':'From 7 nights','op1.p':'from CHF 3,300 / month','op1.r':'on request',
@@ -24,7 +24,7 @@ T={
  'tr.eyebrow':'Book safely','tr.title':'How you are protected','tr.c1t':'Professional operators only','tr.c1':'We arrange apartments from companies with an address, a reception or self check-in – no private listings.',
  'tr.c2t':'No advance payment for the search','tr.c2':'The search is free. You pay only once you have the operator’s written booking confirmation.',
  'tr.c3t':'Clear terms before you book','tr.c3':'Final price, deposit, minimum stay and whether address registration is possible: you know before you commit.',
- 'tr.c4t':'One person you can reach','tr.c4':'Johan Erni supports you personally until move-in – by email, phone, WhatsApp or Telegram.'},
+ 'tr.c4t':'One person you can reach','tr.c4':'Ievhen Bondarew supports you personally until move-in – by email, phone, WhatsApp or Telegram.'},
 'uk':{'op.eyebrow':'Актуальні варіанти','op.title':'Апартаменти з відкритою ціною','op.lead':'Добірка в наших партнерів. Наявність на ваші дати ми перевіряємо особисто.',
  'op.sym':'Фото для прикладу','op.reg':'Реєстрація за адресою','op.cta':'Запитати на мої дати',
  'op1.t':'Acasa Suites · Studio Suite','op1.a':'Цюрих, Oerlikon','op1.f1':'Готельні апартаменти з міні-кухнею','op1.f2':'Спортзал і спа включено','op1.f3':'Від 7 ночей','op1.p':"від CHF 3'300 / місяць",'op1.r':'за запитом',
@@ -35,7 +35,7 @@ T={
  'tr.eyebrow':'Безпечне бронювання','tr.title':'Як ви захищені','tr.c1t':'Лише професійні оператори','tr.c1':'Ми підбираємо апартаменти компаній з адресою, рецепцією або самостійним заселенням – без приватних оголошень.',
  'tr.c2t':'Без передоплати за пошук','tr.c2':'Пошук безкоштовний. Ви платите лише після письмового підтвердження бронювання від оператора.',
  'tr.c3t':'Чіткі умови до бронювання','tr.c3':'Остаточна ціна, застава, мінімальний строк і чи можлива реєстрація: ви знаєте це до згоди.',
- 'tr.c4t':'Людина, з якою можна звʼязатися','tr.c4':'Johan Erni супроводжує вас особисто до заселення – поштою, телефоном, у WhatsApp або Telegram.'},
+ 'tr.c4t':'Людина, з якою можна звʼязатися','tr.c4':'Ievhen Bondarew супроводжує вас особисто до заселення – поштою, телефоном, у WhatsApp або Telegram.'},
 'ru':{'op.eyebrow':'Актуальные варианты','op.title':'Апартаменты с открытой ценой','op.lead':'Подборка у наших партнёров. Наличие на ваши даты мы проверяем лично.',
  'op.sym':'Фото для примера','op.reg':'Регистрация по адресу','op.cta':'Запросить на мои даты',
  'op1.t':'Acasa Suites · Studio Suite','op1.a':'Цюрих, Oerlikon','op1.f1':'Гостиничные апартаменты с мини-кухней','op1.f2':'Спортзал и спа включены','op1.f3':'От 7 ночей','op1.p':"от CHF 3'300 / месяц",'op1.r':'по запросу',
@@ -46,7 +46,7 @@ T={
  'tr.eyebrow':'Безопасное бронирование','tr.title':'Как вы защищены','tr.c1t':'Только профессиональные операторы','tr.c1':'Мы подбираем апартаменты компаний с адресом, ресепшеном или самостоятельным заселением – без частных объявлений.',
  'tr.c2t':'Без предоплаты за поиск','tr.c2':'Поиск бесплатный. Вы платите только после письменного подтверждения брони от оператора.',
  'tr.c3t':'Понятные условия до брони','tr.c3':'Итоговая цена, залог, минимальный срок и возможна ли регистрация: вы знаете это до согласия.',
- 'tr.c4t':'Человек, с которым можно связаться','tr.c4':'Johan Erni сопровождает вас лично до заселения – по почте, телефону, в WhatsApp или Telegram.'}}
+ 'tr.c4t':'Человек, с которым можно связаться','tr.c4':'Ievhen Bondarew сопровождает вас лично до заселения – по почте, телефону, в WhatsApp или Telegram.'}}
 CARDS=[('op1','acasa-studio.webp',False,'Oerlikon','acasa-suites.html'),('op2','area-oerlikon.webp',True,'Oerlikon',None),('op3','area-airport.webp',True,'Flughafen / Kloten',None),('op4','interior.webp',True,'Flughafen / Kloten',None),('op5','acasa-suite.webp',False,'Oerlikon','acasa-suites.html')]
 D=T['de']
 def s(k,tag='span',cls=''): return '<%s%s data-i18n="%s">%s</%s>'%(tag,(' class="%s"'%cls) if cls else '',k,D[k],tag)
