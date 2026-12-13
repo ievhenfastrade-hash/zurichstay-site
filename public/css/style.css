@@ -604,3 +604,26 @@ a.area{text-decoration:none}
 .path p{font-size:15px;line-height:1.6;color:rgba(255,255,255,.78)}
 .path-note{margin:30px auto 0;max-width:720px;text-align:center;font-size:14px;line-height:1.6;color:rgba(255,255,255,.6)}
 @media(min-width:900px){.path{grid-template-columns:repeat(4,1fr)}.path li:not(:last-child)::after{content:"";position:absolute;top:38px;right:-14px;width:10px;height:1px;background:var(--gold,#c9a45c)}}
+
+/* St. Moritz event page */
+@media(min-width:900px){.hero.sub.sm-hero{min-height:min(80vh,740px)}}
+.sm-hero .hero-img{object-position:center 60%}
+.sm-ghost{color:#fff;border:1px solid rgba(255,255,255,.55);background:rgba(20,33,61,.25)}
+.sm-events{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:18px}
+.sm-events li{border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:24px 24px 20px;background:rgba(255,255,255,.04)}
+.sm-events h3{margin:10px 0 8px;color:#fff;font-size:1.3rem}
+.sm-events p{margin:0;color:rgba(255,255,255,.78)}
+.sm-sub{max-width:560px;margin:12px auto 0;color:#5b6474}
+.sm-mosaic{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:150px;gap:8px;margin-top:34px;grid-auto-flow:dense}
+.sm-mosaic figure,.sm-side{margin:0;overflow:hidden;border-radius:12px;background:#14213d}
+.sm-mosaic img,.sm-side img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.sm-mosaic figure:hover img{transform:scale(1.04)}
+.sm-mosaic .w2{grid-column:span 2}
+.sm-mosaic .h2{grid-row:span 2}
+.sm-credit{margin:14px 0 0;font-size:.82rem;color:#7a8291;text-align:center}
+.sm-side{margin-top:18px;aspect-ratio:16/9}
+@media(min-width:900px){
+  .sm-events{grid-template-columns:repeat(3,1fr)}
+  .sm-mosaic{grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:12px}
+}
+.sm-band{padding:0 0 56px;background:var(--sand,#ece7dc)}
