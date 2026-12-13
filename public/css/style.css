@@ -627,3 +627,6 @@ a.area{text-decoration:none}
   .sm-mosaic{grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:12px}
 }
 .sm-band{padding:0 0 56px;background:var(--sand,#ece7dc)}
+@media (min-width:900px){.areas.res-2{grid-template-columns:repeat(2,1fr)}}
+.res-2 .area-more{color:#e9d3a0;font-size:15px}
+#resorts{padding-top:56px}
