@@ -26,7 +26,7 @@ en=dict(title="St. Moritz in January 2027: Apartments near Snow Polo and The I.C
   ("Can I book only two or three nights?","Some hosts accept short stays, many let from Saturday to Saturday. We check the minimum stay for every option before we send it to you."),
   ("How do I get there from Zurich?","By train via Chur in about three and a half hours, or by car. If you fly in to Zurich, ask us about a transfer or a rental car."),
   ("Who is my contract with?","With the host or operator of the accommodation. ZurichStay arranges the stay and is not the landlord.")],
- alts=["St. Moritz at night with the lights reflected on the lake","Snow polo match in St. Moritz","Woman in a fur coat and beret in a snowy forest","Black Rolls-Royce parked on a street","Man in a fur coat in a snowy landscape","Woman in a fur coat and sunglasses in the snow","Green sports car parked on a snowy road","SUV in a winter landscape in the Swiss Alps","Red train running through a snow-covered mountainside"]),
+ alts=["St. Moritz at night with the lights reflected on the lake","Snow polo match in St. Moritz","Woman in a fur coat and beret in a snowy forest","Black Rolls-Royce parked on a street","Man in a fur coat in a snowy landscape","Person in a white fur coat in a snowy forest","Green sports car parked on a snowy road","SUV in a winter landscape in the Swiss Alps","Red train running through a snow-covered mountainside"]),
 de=dict(title="St. Moritz im Januar 2027: Apartments zu Snow Polo und The I.C.E. | ZurichStay",
  desc="Sie kommen zum Snow Polo World Cup (22.–24. Januar 2027) oder zu The I.C.E. (29.–30. Januar) nach St. Moritz? Wir suchen Apartments und Gästehäuser in St. Moritz und den Nachbardörfern im Engadin zu einem vernünftigen Preis.",
  eyebrow="St. Moritz · Januar 2027", h1="St. Moritz im Januar, ohne Fünf-Sterne-Rechnung",
@@ -49,7 +49,7 @@ de=dict(title="St. Moritz im Januar 2027: Apartments zu Snow Polo und The I.C.E.
   ("Kann ich nur zwei oder drei Nächte buchen?","Manche Gastgeber nehmen Kurzaufenthalte an, viele vermieten von Samstag zu Samstag. Wir klären die Mindestdauer für jede Option, bevor wir sie Ihnen schicken."),
   ("Wie komme ich von Zürich nach St. Moritz?","Mit dem Zug über Chur in rund dreieinhalb Stunden oder mit dem Auto. Wenn Sie in Zürich landen, fragen Sie uns nach einem Transfer oder Mietwagen."),
   ("Mit wem schliesse ich den Vertrag?","Mit dem Gastgeber oder Betreiber der Unterkunft. ZurichStay vermittelt den Aufenthalt und ist nicht Vermieterin.")],
- alts=["St. Moritz bei Nacht, die Lichter spiegeln sich im See","Snow-Polo-Spiel in St. Moritz","Frau in Pelzmantel und Béret im verschneiten Wald","Schwarzer Rolls-Royce an einer Strasse","Mann im Pelzmantel in einer Schneelandschaft","Frau in Pelzmantel und Sonnenbrille im Schnee","Grüner Sportwagen auf einer verschneiten Strasse","SUV in einer Winterlandschaft in den Schweizer Alpen","Roter Zug an einem verschneiten Berghang"]),
+ alts=["St. Moritz bei Nacht, die Lichter spiegeln sich im See","Snow-Polo-Spiel in St. Moritz","Frau in Pelzmantel und Béret im verschneiten Wald","Schwarzer Rolls-Royce an einer Strasse","Mann im Pelzmantel in einer Schneelandschaft","Person im weissen Pelzmantel im verschneiten Wald","Grüner Sportwagen auf einer verschneiten Strasse","SUV in einer Winterlandschaft in den Schweizer Alpen","Roter Zug an einem verschneiten Berghang"]),
 ru=dict(title="Санкт-Мориц в январе 2027: апартаменты к Snow Polo и The I.C.E. | ZurichStay",
  desc="Едете в Санкт-Мориц на Snow Polo World Cup (22–24 января 2027) или The I.C.E. (29–30 января)? Ищем апартаменты и гостевые дома в Санкт-Морице и соседних посёлках Энгадина по разумной цене.",
  eyebrow="Санкт-Мориц · январь 2027", h1="Санкт-Мориц в январе без счёта за пять звёзд",
@@ -72,7 +72,7 @@ ru=dict(title="Санкт-Мориц в январе 2027: апартамент�
   ("Можно ли забронировать всего две-три ночи?","Часть хозяев принимает короткие заезды, многие сдают с субботы по субботу. Минимальный срок мы уточняем по каждому варианту до того, как отправить его вам."),
   ("Как добраться из Цюриха?","Поездом через Кур примерно за три с половиной часа или на машине. Если прилетаете в Цюрих, спросите нас о трансфере или аренде автомобиля."),
   ("С кем я заключаю договор?","С хозяином или оператором жилья. ZurichStay подбирает размещение и не является арендодателем.")],
- alts=["Ночной Санкт-Мориц, огни отражаются в озере","Матч по поло на снегу в Санкт-Морице","Женщина в шубе и берете в заснеженном лесу","Чёрный Rolls-Royce на улице","Мужчина в шубе на фоне заснеженных гор","Женщина в шубе и тёмных очках на снегу","Зелёный спорткар на заснеженной дороге","Внедорожник зимой в Швейцарских Альпах","Красный поезд на заснеженном склоне"]),
+ alts=["Ночной Санкт-Мориц, огни отражаются в озере","Матч по поло на снегу в Санкт-Морице","Женщина в шубе и берете в заснеженном лесу","Чёрный Rolls-Royce на улице","Мужчина в шубе на фоне заснеженных гор","Белая шуба в заснеженном лесу","Зелёный спорткар на заснеженной дороге","Внедорожник зимой в Швейцарских Альпах","Красный поезд на заснеженном склоне"]),
 )
 EV=["Snow Polo World Cup","The I.C.E. St. Moritz","White Turf"]
 ck='<svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>'
@@ -80,7 +80,7 @@ def main_html(l):
     t=T[l]; a=t['alts']; wa="https://wa.me/41798850239?text="+urllib.parse.quote(t['wa'])
     fig=lambda cls,src,alt:f'        <figure{cls}><img loading="lazy" src="{src}" alt="{alt}"></figure>\n'
     mos=(fig(' class="w2 h2"',px(30401990,1300),a[1])+fig(' class="h2"',px(34189323,700,1000),a[2])+fig('',px(9294866,700,520),a[3])+fig('',px(10957659,700,520),a[4])
-        +fig('',px(21751757,700,520),a[5])+fig(' class="w2"','https://images.unsplash.com/photo-1769540070618-f71f70fc2e97?auto=format&amp;fit=crop&amp;w=1200&amp;h=520&amp;q=72',a[6])+fig('',px(18127728,700,520),a[7]))
+        +fig('','https://images.unsplash.com/photo-1611747582190-feff22542ba1?auto=format&amp;fit=crop&amp;w=700&amp;h=520&amp;q=72',a[5])+fig(' class="w2"','https://images.unsplash.com/photo-1769540070618-f71f70fc2e97?auto=format&amp;fit=crop&amp;w=1200&amp;h=520&amp;q=72',a[6])+fig('',px(18127728,700,520),a[7]))
     ev=''.join(f'        <li class="reveal"><span class="path-when">{t[f"e{i}d"]}</span><h3>{EV[i-1]}</h3><p>{t[f"e{i}"]}</p></li>\n' for i in (1,2,3))
     facts=''.join(f'          <li>{ck}<span>{x}</span></li>\n' for x in t['w'])
     faq=''.join(f'        <details><summary>{q}</summary><p>{an}</p></details>\n' for q,an in t['faq'])
