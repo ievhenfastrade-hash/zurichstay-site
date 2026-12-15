@@ -630,3 +630,4 @@ a.area{text-decoration:none}
 @media (min-width:900px){.areas.res-2{grid-template-columns:repeat(2,1fr)}}
 .res-2 .area-more{color:#e9d3a0;font-size:15px}
 #resorts{padding-top:56px}
+.lcard-body>div[data-i18n-html]{display:flex;flex-direction:column}
