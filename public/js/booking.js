@@ -22,7 +22,8 @@
     var lines = [nights + ' ' + t('bk.nights')];
     var cls = 'ask';
     lines.push(t('bk.ask'));
-    if (nights < 7) lines.push(t('bk.pshort'));
+    if (op !== 'acasa') { /* other partners: price only on request */ }
+    else if (nights < 7) lines.push(t('bk.pshort'));
     else if (nights < 30) lines.push(t('bk.pfrom') + ' ' + chf(nights * 160) + ' ' + t('bk.pfee'));
     else lines.push(t('bk.pmonth'));
     box.className = 'b-status ' + cls;

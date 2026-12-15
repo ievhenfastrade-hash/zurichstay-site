@@ -1,6 +1,6 @@
 /* Fullscreen gallery: tap a photo, swipe or use arrows, Esc/× to close. */
 (function () {
-  var items = [].slice.call(document.querySelectorAll('.gal img'));
+  var items = [].slice.call(document.querySelectorAll('.gal img, .gal-lb img'));
   if (!items.length) return;
   var srcs = items.map(function (i) { return i.currentSrc || i.src; });
   var box = document.createElement('div');
