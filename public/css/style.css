@@ -631,3 +631,6 @@ a.area{text-decoration:none}
 .res-2 .area-more{color:#e9d3a0;font-size:15px}
 #resorts{padding-top:56px}
 .lcard-body>div[data-i18n-html]{display:flex;flex-direction:column}
+
+/* car rental promo link */
+.dc-deal{margin-top:18px}.dc-deal-note{margin-top:10px;font-size:.92rem;opacity:.85;max-width:34rem}

@@ -92,6 +92,8 @@
         <h1 data-i18n="cr.title">Mietwagen in Zürich</h1>
         <p class="lead" data-i18n="cr.lead">Ab Flughafen Zürich oder in der Stadt: Angebote vieler Vermieter vergleichen und direkt online buchen.</p>
         <p class="powered-hero"><span data-i18n="cr.powered">In Partnerschaft mit</span> <strong>DiscoverCars</strong></p>
+        <p class="cta dc-deal"><a class="btn btn-primary" id="dc-deal" href="https://www.discovercars.com/de/switzerland/zurich/zrh?a_aid=zurichstay&amp;tspc=ZURICHSTAY" target="_blank" rel="noopener sponsored"><span data-i18n="cr.deal">Bessere Preise über unseren Link</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        <p class="dc-deal-note" data-i18n="cr.deal.n">Mit dem ZurichStay-Link buchen Sie bei DiscoverCars zu besseren Preisen, ab Flughafen Zürich.</p>
       </div>
       <div class="book-card" id="dc-widget" aria-label="DiscoverCars Mietwagen-Suche"></div>
     </div>
@@ -218,6 +220,10 @@
     for(var k in a) s.setAttribute(k,a[k]);
     s.async=true; box.appendChild(s);
   }
+  function deal(){var a=document.getElementById('dc-deal');if(!a)return;var l=document.documentElement.lang||'de';
+    var pre={de:'de/',en:'',ru:'ru/',uk:'uk/'}[l]; if(pre===undefined)pre='de/';
+    a.href='https://www.discovercars.com/'+pre+'switzerland/zurich/zrh?a_aid=zurichstay&tspc=ZURICHSTAY';}
+  deal(); document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-lang]');if(b&&b.tagName!=='SCRIPT')setTimeout(deal,60);});
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',load); else load();
   /* reload with the new language when the visitor switches */
   document.addEventListener('click',function(e){
