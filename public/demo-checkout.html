@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Demo: Buchung & Zahlung | ZurichStay</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<style>
+body.co{background:var(--cream);color:var(--ink);font-family:var(--sans);margin:0}
+.co *{box-sizing:border-box}
+.demo-bar{background:#7a1f1f;color:#fff;text-align:center;font-size:14px;padding:9px 14px;font-weight:600;letter-spacing:.01em}
+.co-head{background:#fff;border-bottom:1px solid var(--line)}
+.co-head .in{max-width:1120px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.co-logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:22px;color:var(--ink);text-decoration:none}
+.co-logo span.m{width:36px;height:36px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-size:19px}
+.co-secure{font-size:13px;color:var(--muted)}
+.co-main{max-width:1120px;margin:0 auto;padding:22px 20px 60px}
+.co-steps{display:flex;gap:6px;margin:4px 0 22px;flex-wrap:wrap}
+.co-steps li{list-style:none;font-size:13px;padding:7px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--muted)}
+.co-steps li.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.co-steps li.done{background:var(--gold-soft);color:var(--red-dark);border-color:var(--coral)}
+.co-steps{padding:0}
+.grid{display:grid;grid-template-columns:1fr 360px;gap:22px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.sum{position:static!important}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow-sm)}
+.card+.card{margin-top:16px}
+.co h1{font-family:var(--serif);font-size:30px;margin:0 0 6px}
+.co h2{font-family:var(--serif);font-size:21px;margin:0 0 14px}
+.co h3{font-size:15px;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 18px;font-size:15px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.tab{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px;text-align:left;cursor:pointer;font:inherit}
+.tab b{display:block;font-size:15px}.tab small{color:var(--muted);font-size:12.5px}
+.tab.on{border-color:var(--gold-2);background:var(--gold-soft)}
+@media(max-width:560px){.tabs{grid-template-columns:1fr}}
+.prod{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.prod img{width:120px;height:86px;object-fit:cover;border-radius:10px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+.f label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
+.f input,.f select,.f textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line-2);border-radius:10px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+.f input:focus,.f select:focus{outline:none;border-color:var(--gold-2)}
+.f.err input,.f.err select{border-color:#c0392b}
+.f .em{color:#c0392b;font-size:12.5px;margin-top:4px;display:none}
+.f.err .em{display:block}
+.stp{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.stp:last-child{border-bottom:0}
+.stp .l b{display:block;font-size:15px}.stp .l small{color:var(--muted)}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line-2);background:#fff;font-size:18px;cursor:pointer}
+.qty button:disabled{opacity:.35;cursor:default}
+.qty span{min-width:20px;text-align:center;font-weight:700}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:10px 0}
+.chk input{margin-top:3px;width:18px;height:18px}
+.hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+.warn{background:#fff6e5;border:1px solid #f0d49a;border-radius:10px;padding:10px 12px;font-size:13.5px;margin:10px 0;display:none}
+.warn.show{display:block}
+.btns{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.b{border:0;border-radius:12px;padding:13px 22px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.b.pri{background:var(--gold);color:var(--navy)}
+.b.pri:disabled{opacity:.45;cursor:not-allowed}
+.b.sec{background:#fff;border:1.5px solid var(--line-2);color:var(--ink)}
+.sum{position:sticky;top:16px}
+.sum .ln{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:5px 0}
+.sum .ln span:first-child{color:var(--muted)}.sum .ln span:last-child{white-space:nowrap}.co-steps li::before,.co-steps li::after{content:none!important;display:none!important}
+.sum .tot{border-top:1.5px solid var(--ink);margin-top:8px;padding-top:10px;font-weight:800;font-size:18px}
+.sum .alt{font-size:12.5px;color:var(--muted);text-align:right}
+.sum .empty{color:var(--muted);font-size:14px}
+.pill{display:inline-block;font-size:12px;background:var(--gold-soft);color:var(--red-dark);border-radius:999px;padding:3px 9px;margin-top:6px}
+.hide{display:none!important}
+/* simulated payment page */
+.pay{max-width:520px;margin:0 auto}
+.pay-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:10px}
+.pm{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.pm button{padding:12px 6px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-weight:700;cursor:pointer}
+.pm button.on{border-color:var(--navy);background:#f1f3f8}
+.twint{text-align:center;padding:10px}
+.qr{width:170px;height:170px;margin:10px auto;background:repeating-linear-gradient(45deg,#111 0 6px,#fff 6px 12px);border:8px solid #fff;outline:1px solid var(--line)}
+.ok-ico{width:64px;height:64px;border-radius:50%;background:#e8f5ec;color:#148044;display:grid;place-items:center;font-size:34px;margin:0 auto 10px}
+.center{text-align:center}
+.spin{display:inline-block;width:18px;height:18px;border:3px solid rgba(15,23,42,.2);border-top-color:var(--navy);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-4px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.testcards{font-size:12.5px;background:#f6f7fa;border:1px dashed #c8cdd8;border-radius:10px;padding:10px 12px;margin-top:12px;color:#344}
+.testcards code{font-size:12.5px}
+dl.recap{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;font-size:14px;margin:0}
+dl.recap dt{color:var(--muted)}dl.recap dd{margin:0}
+@media(max-width:560px){dl.recap{grid-template-columns:1fr}}
+@media print{.demo-bar,.co-head,.co-steps,.btns,.sum{display:none!important}.grid{display:block}}
+</style>
+</head>
+<body class="co">
+<div class="demo-bar">DEMO-VERSION · Beispielpreise · Es wird keine echte Zahlung ausgelöst</div>
+<header class="co-head"><div class="in">
+  <a class="co-logo" href="/"><span class="m">S</span>ZurichStay</a>
+  <span class="co-secure">🔒 Sichere Buchung · Zahlung über Payrexx</span>
+</div></header>
+
+<main class="co-main">
+  <ol class="co-steps" id="co-steps">
+    <li data-s="1">1 · Auswahl</li><li data-s="2">2 · Ihre Angaben</li><li data-s="3">3 · Prüfen</li><li data-s="4">4 · Zahlung</li><li data-s="5">5 · Bestätigung</li>
+  </ol>
+
+  <div class="grid" id="layout">
+    <div>
+      <!-- STEP 1 -->
+      <section id="s1">
+        <div class="card">
+          <h1>Was möchten Sie buchen?</h1>
+          <p class="sub">Wählen Sie eine Leistung, Daten und Personen. Der Preis rechnet sich sofort.</p>
+          <div class="tabs" role="tablist">
+            <button class="tab" data-p="apt" type="button"><b>Apartment</b><small>VISIMO Kloten · Studio</small></button>
+            <button class="tab" data-p="trf" type="button"><b>Flughafentransfer</b><small>Fixpreis pro Fahrzeug</small></button>
+            <button class="tab" data-p="cln" type="button"><b>Reinigung</b><small>Polster, Matratzen, Teppiche</small></button>
+          </div>
+
+          <!-- Apartment -->
+          <div id="p-apt" class="pp">
+            <div class="prod"><img src="img/partners/visimo/vk-balkon.webp" alt="Studio mit Balkon"><div><h3>Studio mit Balkon · VISIMO Apartments Kloten</h3><div class="hint">Küche, eigenes Bad, Smart-TV · max. 2 Erw. + 2 Kinder oder 3 Erw.</div><span class="pill">Demo-Preis: ab CHF 95 / Nacht</span></div></div>
+            <div class="row">
+              <div class="f" id="f-in"><label for="a-in">Anreise</label><input type="date" id="a-in"><div class="em">Bitte ein Anreisedatum ab heute wählen.</div></div>
+              <div class="f" id="f-out"><label for="a-out">Abreise</label><input type="date" id="a-out"><div class="em">Abreise muss mindestens 2 Nächte nach der Anreise liegen.</div></div>
+            </div>
+            <div class="stp"><div class="l"><b>Erwachsene</b><small>ab 16 Jahren</small></div><div class="qty" data-k="ad" data-min="1" data-max="3"><button type="button" data-d="-1">−</button><span>2</span><button type="button" data-d="1">+</button></div></div>
+            <div class="stp"><div class="l"><b>Kinder</b><small>bis 15 Jahre</small></div><div class="qty" data-k="ch" data-min="0" data-max="2"><button type="button" data-d="-1">−</button><span>0</span><button type="button" data-d="1">+</button></div></div>
+            <div class="warn" id="w-occ">Maximal 4 Personen pro Studio, davon höchstens 3 Erwachsene.</div>
+            <p class="hint">Preisstufen (Demo): 2–6 Nächte CHF 140, 7–27 Nächte CHF 120, ab 28 Nächten CHF 95 pro Nacht. Endreinigung einmalig CHF 90.</p>
+          </div>
+
+          <!-- Transfer -->
+          <div id="p-trf" class="pp hide">
+            <div class="row">
+              <div class="f" id="f-td"><label for="t-date">Datum</label><input type="date" id="t-date"><div class="em">Bitte ein Datum ab morgen wählen (Buchung mind. 24 h vorher).</div></div>
+              <div class="f" id="f-tt"><label for="t-time">Landezeit</label><input type="time" id="t-time" value="14:30"><div class="em">Bitte eine Uhrzeit angeben.</div></div>
+            </div>
+            <div class="row">
+              <div class="f"><label for="t-route">Strecke</label><select id="t-route">
+                <option value="zh">Flughafen Zürich → Zürich Stadt</option>
+                <option value="oe">Flughafen Zürich → Oerlikon</option>
+                <option value="kl">Flughafen Zürich → Kloten</option>
+                <option value="lu">Flughafen Zürich → Luzern / Basel</option>
+              </select></div>
+              <div class="f"><label for="t-flight">Flugnummer</label><input id="t-flight" placeholder="z. B. LX 1001"></div>
+            </div>
+            <div class="stp"><div class="l"><b>Personen</b><small>Fahrzeug wird automatisch gewählt</small></div><div class="qty" data-k="px" data-min="1" data-max="6"><button type="button" data-d="-1">−</button><span>2</span><button type="button" data-d="1">+</button></div></div>
+            <div class="stp"><div class="l"><b>Kindersitze</b><small>CHF 10 pro Sitz (Demo)</small></div><div class="qty" data-k="cs" data-min="0" data-max="3"><button type="button" data-d="-1">−</button><span>0</span><button type="button" data-d="1">+</button></div></div>
+            <div class="warn" id="w-night">Nachtfahrt (22–06 Uhr): Es gilt der Nachttarif.</div>
+            <p class="hint">Limousine 1–3 Personen CHF 60, V-Klasse bis 6 Personen CHF 80, Nachtfahrt V-Klasse CHF 120, Luzern/Basel ab CHF 250. 60 Min. Wartezeit ab Landung inklusive.</p>
+          </div>
+
+          <!-- Cleaning -->
+          <div id="p-cln" class="pp hide">
+            <div class="row">
+              <div class="f" id="f-cd"><label for="c-date">Wunschtermin</label><input type="date" id="c-date"><div class="em">Bitte einen Termin ab übermorgen, Mo–Sa, wählen.</div></div>
+              <div class="f" id="f-plz"><label for="c-plz">PLZ Einsatzort</label><input id="c-plz" inputmode="numeric" maxlength="4" placeholder="8302"><div class="em">Bitte eine gültige 4-stellige Schweizer PLZ.</div></div>
+            </div>
+            <div class="stp"><div class="l"><b>Sofa / Polstergruppe</b><small>CHF 150 pro Stück</small></div><div class="qty" data-k="sofa" data-min="0" data-max="5"><button type="button" data-d="-1">−</button><span>1</span><button type="button" data-d="1">+</button></div></div>
+            <div class="stp"><div class="l"><b>Stuhl / Einzelsessel</b><small>CHF 50 pro Stück</small></div><div class="qty" data-k="chair" data-min="0" data-max="12"><button type="button" data-d="-1">−</button><span>0</span><button type="button" data-d="1">+</button></div></div>
+            <div class="stp"><div class="l"><b>Matratze Doppelbett</b><small>CHF 160</small></div><div class="qty" data-k="mat" data-min="0" data-max="5"><button type="button" data-d="-1">−</button><span>0</span><button type="button" data-d="1">+</button></div></div>
+            <div class="stp"><div class="l"><b>Teppich mittel</b><small>CHF 90</small></div><div class="qty" data-k="rug" data-min="0" data-max="5"><button type="button" data-d="-1">−</button><span>0</span><button type="button" data-d="1">+</button></div></div>
+            <div class="warn" id="w-ozon">Ab CHF 250 ist die Ozonbehandlung gegen Gerüche inklusive.</div>
+            <p class="hint">Anfahrt inklusive. Einsatz in Zürich, Aargau, Luzern und Zug.</p>
+          </div>
+
+          <div class="btns"><span></span><button class="b pri" id="go2" type="button">Weiter zu Ihren Angaben →</button></div>
+        </div>
+      </section>
+
+      <!-- STEP 2 -->
+      <section id="s2" class="hide">
+        <div class="card">
+          <h2>Ihre Angaben</h2>
+          <div class="row">
+            <div class="f" id="f-fn"><label for="g-fn">Vorname *</label><input id="g-fn" autocomplete="given-name"><div class="em">Bitte Vornamen angeben.</div></div>
+            <div class="f" id="f-ln"><label for="g-ln">Nachname *</label><input id="g-ln" autocomplete="family-name"><div class="em">Bitte Nachnamen angeben.</div></div>
+          </div>
+          <div class="row">
+            <div class="f" id="f-em"><label for="g-em">E-Mail *</label><input id="g-em" type="email" autocomplete="email"><div class="em">Bitte eine gültige E-Mail-Adresse.</div></div>
+            <div class="f" id="f-ph"><label for="g-ph">Telefon *</label><input id="g-ph" type="tel" autocomplete="tel" placeholder="+41 79 123 45 67"><div class="em">Bitte Telefonnummer mit Ländervorwahl.</div></div>
+          </div>
+          <div class="row">
+            <div class="f"><label for="g-co">Firma (optional)</label><input id="g-co" autocomplete="organization"></div>
+            <div class="f"><label for="g-cc">Land der Rechnungsadresse</label><select id="g-cc">
+              <option>Schweiz</option><option>Deutschland</option><option>Österreich</option><option>Ukraine</option><option>USA</option><option>Grossbritannien</option><option>Andere</option>
+            </select></div>
+          </div>
+          <div class="f" style="margin-bottom:12px"><label for="g-note">Bemerkungen (optional)</label><textarea id="g-note" rows="3" placeholder="z. B. späte Ankunft, Kinderbett"></textarea></div>
+          <div class="f" style="max-width:320px"><label for="g-cur">Anzeige-Währung</label><select id="g-cur"><option value="CHF">CHF (Abrechnung)</option><option value="EUR">EUR (Richtwert)</option><option value="USD">USD (Richtwert)</option></select></div>
+          <p class="hint">Abgerechnet wird in CHF. EUR/USD sind Richtwerte zum Demo-Kurs; auf Anfrage stellen wir die Rechnung in Ihrer Landeswährung aus.</p>
+          <div class="btns"><button class="b sec" type="button" data-back="1">← Zurück</button><button class="b pri" id="go3" type="button">Weiter zur Übersicht →</button></div>
+        </div>
+      </section>
+
+      <!-- STEP 3 -->
+      <section id="s3" class="hide">
+        <div class="card">
+          <h2>Bitte prüfen</h2>
+          <dl class="recap" id="recap"></dl>
+        </div>
+        <div class="card">
+          <h3>Storno und Bedingungen</h3>
+          <p class="hint" id="cancel-txt"></p>
+          <label class="chk"><input type="checkbox" id="agb"> <span>Ich akzeptiere die <a href="/agb.html" target="_blank" rel="noopener">AGB</a> und habe die <a href="/datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen. *</span></label>
+          <label class="chk"><input type="checkbox" id="news"> <span>Angebote per E-Mail erhalten (optional)</span></label>
+          <div class="warn" id="w-agb">Bitte bestätigen Sie die AGB, um fortzufahren.</div>
+          <div class="btns"><button class="b sec" type="button" data-back="2">← Zurück</button><button class="b pri" id="go4" type="button">Zahlungspflichtig buchen →</button></div>
+        </div>
+      </section>
+
+      <!-- STEP 4 simulated Payrexx -->
+      <section id="s4" class="hide">
+        <div class="card pay">
+          <div class="pay-top"><span>zurichstay.payrexx.com</span><span>Simulation</span></div>
+          <h2 style="margin-bottom:4px">ZurichStay</h2>
+          <p class="sub" id="pay-ref"></p>
+          <div style="font-size:28px;font-weight:800;margin-bottom:14px" id="pay-amt"></div>
+          <div class="pm"><button type="button" data-m="card" class="on">Karte</button><button type="button" data-m="twint">TWINT</button><button type="button" data-m="pf">PostFinance</button></div>
+          <div id="m-card">
+            <div class="f" id="f-cn" style="margin-bottom:10px"><label for="cn">Kartennummer</label><input id="cn" inputmode="numeric" autocomplete="off" placeholder="1234 1234 1234 1234"><div class="em">Ungültige Kartennummer.</div></div>
+            <div class="row">
+              <div class="f" id="f-ce"><label for="ce">Gültig bis</label><input id="ce" placeholder="MM/JJ" maxlength="5" autocomplete="off"><div class="em">Datum ungültig oder abgelaufen.</div></div>
+              <div class="f" id="f-cv"><label for="cv">CVC</label><input id="cv" inputmode="numeric" maxlength="4" placeholder="123" autocomplete="off"><div class="em">3–4 Ziffern.</div></div>
+            </div>
+            <div class="testcards"><b>Testkarten (nur Demo):</b><br><code>4242 4242 4242 4242</code> → Zahlung erfolgreich<br><code>4000 0000 0000 0002</code> → Karte abgelehnt<br><code>4000 0000 0000 3220</code> → 3-D-Secure-Bestätigung<br>Ablauf: beliebiges Datum in der Zukunft, CVC: beliebig.</div>
+          </div>
+          <div id="m-twint" class="twint hide"><div class="qr"></div><p class="hint">Demo: Klicken Sie auf «Bezahlen», um eine TWINT-Freigabe zu simulieren.</p></div>
+          <div id="m-pf" class="twint hide"><p class="hint">Demo: Sie würden jetzt zu PostFinance weitergeleitet.</p></div>
+          <div class="warn" id="w-pay"></div>
+          <div class="btns"><button class="b sec" type="button" id="pay-cancel">Abbrechen</button><button class="b pri" id="pay-go" type="button">Bezahlen</button></div>
+        </div>
+      </section>
+
+      <!-- STEP 5 -->
+      <section id="s5" class="hide">
+        <div class="card center">
+          <div class="ok-ico">✓</div>
+          <h1>Vielen Dank für Ihre Buchung!</h1>
+          <p class="sub" id="ok-sub"></p>
+        </div>
+        <div class="card">
+          <h3>Buchungsdetails</h3>
+          <dl class="recap" id="recap2"></dl>
+          <h3 style="margin-top:18px">Wie es weitergeht</h3>
+          <p class="hint" id="next-txt"></p>
+          <div class="btns"><button class="b sec" type="button" onclick="window.print()">Beleg drucken / PDF</button><button class="b pri" type="button" id="restart">Neue Demo-Buchung</button></div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="sum card" id="sum">
+      <h3>Ihre Buchung</h3>
+      <div id="sum-body"><p class="empty">Bitte Daten wählen.</p></div>
+    </aside>
+  </div>
+</main>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var FX={CHF:1,EUR:1.06,USD:1.24}; // demo: 1 CHF = x
+var S={p:'apt',step:1,q:{ad:2,ch:0,px:2,cs:0,sofa:1,chair:0,mat:0,rug:0},cur:'CHF',pay:'card',ref:''};
+var store={get:function(){try{return JSON.parse(sessionStorage.getItem('zs-demo-co')||'null')}catch(e){return null}},set:function(){try{sessionStorage.setItem('zs-demo-co',JSON.stringify(S))}catch(e){}}};
+
+function iso(d){return d.toISOString().slice(0,10)}
+function addDays(n){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d}
+function parse(v){if(!v)return null;var p=v.split('-');return new Date(+p[0],+p[1]-1,+p[2],12)}
+function nightsBetween(a,b){return Math.round((b-a)/864e5)}
+function fmtDate(v){var d=parse(v);return d?d.toLocaleDateString('de-CH',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'}):'–'}
+function chf(n){return 'CHF '+n.toLocaleString('de-CH',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function money(n){if(S.cur==='CHF')return chf(n);var v=n*FX[S.cur];return '≈ '+S.cur+' '+v.toLocaleString('de-CH',{minimumFractionDigits:2,maximumFractionDigits:2})}
+
+// init dates
+$('a-in').min=iso(addDays(0));$('a-out').min=iso(addDays(2));
+$('a-in').value=iso(addDays(14));$('a-out').value=iso(addDays(21));
+$('t-date').min=iso(addDays(1));$('t-date').value=iso(addDays(7));
+$('c-date').min=iso(addDays(2));$('c-date').value=iso(addDays(5));
+
+function quote(){
+  var L=[],ok=true,title='',meta=[];
+  if(S.p==='apt'){
+    title='Studio mit Balkon, VISIMO Kloten';
+    var a=parse($('a-in').value),b=parse($('a-out').value);
+    var n=(a&&b)?nightsBetween(a,b):0;
+    var occOK=S.q.ad+S.q.ch<=4&&S.q.ad<=3;
+    $('w-occ').classList.toggle('show',!occOK);
+    if(!a||!b||n<2||a<addDays(-1)){ok=false}
+    if(ok&&occOK){
+      var rate=n>=28?95:n>=7?120:140;
+      L.push([n+' Nächte × '+chf(rate),n*rate]);
+      L.push(['Endreinigung (einmalig)',90]);
+      var tax=+(n*(S.q.ad)*2.5).toFixed(2);
+      L.push(['Kurtaxe Demo (CHF 2.50 × Erw. × Nacht)',tax]);
+      meta=[['Anreise',fmtDate($('a-in').value)],['Abreise',fmtDate($('a-out').value)],['Nächte',n],['Gäste',S.q.ad+' Erw.'+(S.q.ch?', '+S.q.ch+' Kind'+(S.q.ch>1?'er':''):'')]];
+    } else ok=false;
+  }
+  if(S.p==='trf'){
+    title='Flughafentransfer';
+    var r=$('t-route').value,t=$('t-time').value||'',h=parseInt(t,10);
+    var night=t&&(h>=22||h<6);
+    $('w-night').classList.toggle('show',!!night);
+    var veh,price;
+    if(r==='lu'){veh='Mercedes V-Klasse';price=250}
+    else if(night){veh='Mercedes V-Klasse (Nacht)';price=120}
+    else if(S.q.px<=3){veh='Limousine';price=60}
+    else {veh='Mercedes V-Klasse';price=80}
+    L.push([veh+' (Fixpreis)',price]);
+    if(S.q.cs)L.push([S.q.cs+' × Kindersitz',S.q.cs*10]);
+    var rt=$('t-route');
+    meta=[['Datum',fmtDate($('t-date').value)],['Landezeit',t||'–'],['Strecke',rt.options[rt.selectedIndex].text],['Personen',S.q.px],['Flug',$('t-flight').value||'–']];
+    if(!$('t-date').value||!t)ok=false;
+  }
+  if(S.p==='cln'){
+    title='Reinigung (Crystal Clean)';
+    var it=[['sofa','Sofa / Polstergruppe',150],['chair','Stuhl / Sessel',50],['mat','Matratze Doppelbett',160],['rug','Teppich mittel',90]];
+    var sub=0;it.forEach(function(x){var q=S.q[x[0]];if(q){L.push([q+' × '+x[1],q*x[2]]);sub+=q*x[2]}});
+    $('w-ozon').classList.toggle('show',sub>=250);
+    if(sub>=250)L.push(['Ozonbehandlung',0]);
+    if(!sub)ok=false;
+    meta=[['Termin',fmtDate($('c-date').value)],['PLZ',$('c-plz').value||'–']];
+  }
+  var tot=L.reduce(function(s,x){return s+x[1]},0);
+  return {ok:ok,lines:L,total:+tot.toFixed(2),title:title,meta:meta};
+}
+
+function renderSum(){
+  var q=quote(),h='';
+  if(!q.ok||!q.lines.length){$('sum-body').innerHTML='<p class="empty">Bitte gültige Daten wählen, dann erscheint hier der Preis.</p>';$('go2').disabled=true;return q}
+  $('go2').disabled=false;
+  h+='<p style="margin:0 0 8px;font-weight:700">'+q.title+'</p>';
+  q.meta.forEach(function(m){h+='<div class="ln"><span>'+m[0]+'</span><span>'+m[1]+'</span></div>'});
+  h+='<hr style="border:0;border-top:1px solid var(--line);margin:8px 0">';
+  q.lines.forEach(function(l){h+='<div class="ln"><span>'+l[0]+'</span><span>'+(l[1]?chf(l[1]):'inklusive')+'</span></div>'});
+  h+='<div class="ln tot"><span style="color:var(--ink)">Total</span><span>'+chf(q.total)+'</span></div>';
+  if(S.cur!=='CHF')h+='<div class="alt">'+money(q.total)+' (Richtwert)</div>';
+  h+='<p class="hint">Inkl. aller Gebühren. Endpreis, keine Zusatzkosten.</p>';
+  $('sum-body').innerHTML=h;return q;
+}
+
+function setProduct(p){
+  S.p=p;document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.dataset.p===p)});
+  document.querySelectorAll('.pp').forEach(function(x){x.classList.toggle('hide',x.id!=='p-'+p)});
+  try{history.replaceState(null,'','?p='+p)}catch(e){}
+  syncQty();renderSum();store.set();
+}
+function syncQty(){document.querySelectorAll('.qty').forEach(function(w){var k=w.dataset.k,v=S.q[k];w.querySelector('span').textContent=v;var b=w.querySelectorAll('button');b[0].disabled=v<=+w.dataset.min;b[1].disabled=v>=+w.dataset.max})}
+
+document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){setProduct(t.dataset.p)})});
+document.querySelectorAll('.qty button').forEach(function(b){b.addEventListener('click',function(){var w=b.parentNode,k=w.dataset.k;S.q[k]=Math.max(+w.dataset.min,Math.min(+w.dataset.max,S.q[k]+(+b.dataset.d)));syncQty();renderSum();store.set()})});
+['a-in','a-out','t-date','t-time','t-route','t-flight','c-date','c-plz'].forEach(function(id){$(id).addEventListener('input',function(){
+  if(id==='a-in'){var a=parse($('a-in').value);if(a){var m=new Date(a);m.setDate(m.getDate()+2);$('a-out').min=iso(m);var b=parse($('a-out').value);if(!b||b<m)$('a-out').value=iso(new Date(a.getTime()+7*864e5))}}
+  renderSum()})});
+
+function setErr(id,bad){$(id).classList.toggle('err',!!bad);return !bad}
+function validate1(){
+  var ok=true;
+  if(S.p==='apt'){var a=parse($('a-in').value),b=parse($('a-out').value);
+    ok=setErr('f-in',!a||a<addDays(-1))&ok; ok=setErr('f-out',!b||!a||nightsBetween(a,b)<2)&ok;}
+  if(S.p==='trf'){var d=parse($('t-date').value);ok=setErr('f-td',!d||d<addDays(0))&ok;ok=setErr('f-tt',!$('t-time').value)&ok}
+  if(S.p==='cln'){var c=parse($('c-date').value);ok=setErr('f-cd',!c||c<addDays(1)||c.getDay()===0)&ok;ok=setErr('f-plz',!/^[1-9]\d{3}$/.test($('c-plz').value))&ok}
+  return !!ok&&quote().ok;
+}
+function validate2(){
+  var ok=true;
+  ok=setErr('f-fn',!$('g-fn').value.trim())&ok;
+  ok=setErr('f-ln',!$('g-ln').value.trim())&ok;
+  ok=setErr('f-em',!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('g-em').value.trim()))&ok;
+  ok=setErr('f-ph',!/^\+?[0-9 ()-]{8,}$/.test($('g-ph').value.trim()))&ok;
+  return !!ok;
+}
+
+function go(n){
+  S.step=n;store.set();
+  for(var i=1;i<=5;i++)$('s'+i).classList.toggle('hide',i!==n);
+  document.querySelectorAll('#co-steps li').forEach(function(li){var s=+li.dataset.s;li.className=s===n?'on':s<n?'done':''});
+  $('sum').classList.toggle('hide',n>=4);
+  $('layout').style.gridTemplateColumns=n>=4?'1fr':'';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+$('go2').addEventListener('click',function(){if(validate1())go(2)});
+$('go3').addEventListener('click',function(){if(!validate2())return;buildRecap('recap');go(3)});
+$('g-cur').addEventListener('change',function(){S.cur=this.value;renderSum();store.set()});
+document.querySelectorAll('[data-back]').forEach(function(b){b.addEventListener('click',function(){go(+b.dataset.back)})});
+
+function buildRecap(id){
+  var q=quote(),h='';
+  h+='<dt>Leistung</dt><dd>'+q.title+'</dd>';
+  q.meta.forEach(function(m){h+='<dt>'+m[0]+'</dt><dd>'+m[1]+'</dd>'});
+  h+='<dt>Name</dt><dd>'+esc($('g-fn').value+' '+$('g-ln').value)+'</dd>';
+  if($('g-co').value)h+='<dt>Firma</dt><dd>'+esc($('g-co').value)+'</dd>';
+  h+='<dt>E-Mail</dt><dd>'+esc($('g-em').value)+'</dd><dt>Telefon</dt><dd>'+esc($('g-ph').value)+'</dd>';
+  h+='<dt>Total</dt><dd><b>'+chf(q.total)+'</b>'+(S.cur!=='CHF'?' <span class="hint">('+money(q.total)+')</span>':'')+'</dd>';
+  $(id).innerHTML=h;
+  $('cancel-txt').textContent=S.p==='apt'?'Demo-Bedingungen: kostenlose Stornierung bis 14 Tage vor Anreise, danach 50 %, ab 3 Tagen vor Anreise 100 %. Es gelten die Bedingungen des Anbieters.':S.p==='trf'?'Kostenlose Stornierung bis 24 Stunden vor der Abholung.':'Kostenlose Verschiebung oder Stornierung bis 48 Stunden vor dem Termin.';
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+$('go4').addEventListener('click',function(){
+  if(!$('agb').checked){$('w-agb').classList.add('show');return}
+  $('w-agb').classList.remove('show');
+  S.ref='ZS-DEMO-'+Math.floor(100000+Math.random()*900000);
+  var q=quote();
+  $('pay-ref').textContent='Buchung '+S.ref+' · '+q.title;
+  $('pay-amt').textContent=chf(q.total);
+  $('pay-go').textContent='Bezahlen '+chf(q.total);
+  $('w-pay').classList.remove('show');
+  go(4);
+});
+$('agb').addEventListener('change',function(){if(this.checked)$('w-agb').classList.remove('show')});
+
+document.querySelectorAll('.pm button').forEach(function(b){b.addEventListener('click',function(){
+  S.pay=b.dataset.m;document.querySelectorAll('.pm button').forEach(function(x){x.classList.toggle('on',x===b)});
+  ['card','twint','pf'].forEach(function(m){$('m-'+m).classList.toggle('hide',m!==S.pay)});$('w-pay').classList.remove('show')})});
+
+$('cn').addEventListener('input',function(){var v=this.value.replace(/\D/g,'').slice(0,16);this.value=v.replace(/(.{4})/g,'$1 ').trim()});
+$('ce').addEventListener('input',function(){var v=this.value.replace(/\D/g,'').slice(0,4);this.value=v.length>2?v.slice(0,2)+'/'+v.slice(2):v});
+function luhn(n){var s=0,a=false;for(var i=n.length-1;i>=0;i--){var d=+n[i];if(a){d*=2;if(d>9)d-=9}s+=d;a=!a}return s%10===0}
+
+$('pay-cancel').addEventListener('click',function(){go(3)});
+$('pay-go').addEventListener('click',function(){
+  var w=$('w-pay');w.classList.remove('show');
+  if(S.pay==='card'){
+    var n=$('cn').value.replace(/\s/g,''),e=$('ce').value,ok=true;
+    ok=setErr('f-cn',n.length<16||!luhn(n))&ok;
+    var m=e.match(/^(\d{2})\/(\d{2})$/),exp=m?new Date(2000+ +m[2],+m[1],0):null;
+    ok=setErr('f-ce',!m||+m[1]<1||+m[1]>12||exp<new Date())&ok;
+    ok=setErr('f-cv',!/^\d{3,4}$/.test($('cv').value))&ok;
+    if(!ok)return;
+    busy(true);
+    setTimeout(function(){
+      if(n==='4000000000000002'){busy(false);w.textContent='Die Zahlung wurde von Ihrer Bank abgelehnt. Bitte andere Karte oder TWINT verwenden.';w.classList.add('show');return}
+      if(n==='4000000000003220'){busy(false);if(confirm('3-D Secure (Demo): Zahlung in Ihrer Banking-App bestätigen?'))done();else{w.textContent='3-D-Secure-Bestätigung abgebrochen. Es wurde nichts belastet.';w.classList.add('show')}return}
+      done();
+    },1400);
+  } else {busy(true);setTimeout(done,1600)}
+});
+function busy(on){var b=$('pay-go');b.disabled=on;b.innerHTML=on?'<span class="spin"></span>Zahlung läuft …':'Bezahlen '+chf(quote().total)}
+function done(){
+  busy(false);
+  buildRecap('recap2');
+  $('recap2').innerHTML+='<dt>Buchungsnummer</dt><dd><b>'+S.ref+'</b></dd><dt>Zahlung</dt><dd>'+({card:'Karte',twint:'TWINT',pf:'PostFinance'})[S.pay]+' · bezahlt (Demo)</dd>';
+  $('ok-sub').textContent='Buchung '+S.ref+' · Eine Bestätigung würde jetzt an '+$('g-em').value+' gesendet.';
+  $('next-txt').textContent=S.p==='apt'?'Wir reservieren das Studio bei VISIMO und senden Ihnen innert 24 Stunden die schriftliche Bestätigung. Online-Check-in und Zugangscode erhalten Sie vor der Anreise direkt von VISIMO.':S.p==='trf'?'Sie erhalten 24 Stunden vor der Fahrt Name und Telefonnummer des Fahrers. Er wartet mit Namensschild in der Ankunftshalle.':'Crystal Clean bestätigt den Termin innert 24 Stunden und meldet sich am Vortag mit dem Zeitfenster.';
+  go(5);
+}
+$('restart').addEventListener('click',function(){try{sessionStorage.removeItem('zs-demo-co')}catch(e){}location.href=location.pathname+'?p='+S.p});
+
+// start
+var prev=store.get();if(prev&&prev.q){S.q=Object.assign(S.q,prev.q);S.cur=prev.cur||'CHF';$('g-cur').value=S.cur}
+var qp=(location.search.match(/[?&]p=(apt|trf|cln)/)||[])[1];
+setProduct(qp||(prev&&prev.p)||'apt');go(1);
+})();
+</script>
+</body>
+</html>
