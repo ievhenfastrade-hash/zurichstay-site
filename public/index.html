@@ -394,6 +394,7 @@
       <form class="form reveal d1" name="anfrage" method="POST" action="/danke.html" data-netlify="true" netlify-honeypot="website">
         <input type="hidden" name="form-name" value="anfrage">
         <input type="hidden" name="sprache" id="f-lang" value="de">
+        <input type="hidden" name="referrer" class="f-src" value="">
         <p class="hp"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></p>
         <div class="grid">
           <label><span data-i18n="form.name">Name</span><input name="name" required autocomplete="name"></label>
@@ -411,6 +412,9 @@
       </form>
     </div>
   </section>
+<form name="whatsapp" data-netlify="true" netlify-honeypot="website" hidden aria-hidden="true">
+  <input name="anreise"><input name="abreise"><input name="personen"><input name="sprache"><input name="nachricht"><input name="referrer"><input name="website">
+</form>
 </main>
 
 <footer class="foot">

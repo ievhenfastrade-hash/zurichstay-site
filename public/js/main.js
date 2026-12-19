@@ -178,6 +178,27 @@
     });
   }
   // Quick bar: dates and guests go straight to WhatsApp with a ready-made message
+  // Where did the visitor come from? Kept for this browser session and sent with every request.
+  function zsSource() {
+    var saved = null;
+    try { saved = sessionStorage.getItem('zs-src'); } catch (e) {}
+    if (saved) return saved;
+    var p = new URLSearchParams(location.search), parts = [];
+    if (p.get('gclid') || p.get('gbraid') || p.get('wbraid')) parts.push('Google Ads');
+    if (p.get('fbclid')) parts.push('Facebook/Instagram');
+    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) { if (p.get(k)) parts.push(k.slice(4) + '=' + p.get(k)); });
+    if (!parts.length) {
+      var r = '';
+      try { r = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+      parts.push(r && r.indexOf('zurichstay') === -1 ? 'Referrer: ' + r : 'direkt / unbekannt');
+    }
+    var v = 'Quelle: ' + parts.join(', ') + ' | Einstieg: ' + location.pathname;
+    try { sessionStorage.setItem('zs-src', v); } catch (e) {}
+    return v;
+  }
+  var ZS_SRC = zsSource();
+  document.querySelectorAll('.f-src').forEach(function (i) { i.value = ZS_SRC + ' | Formular: ' + location.pathname; });
+
   var WA_NUMBER = '41798850239';
   var WA_TEXT = {
     de: ['Hallo ZurichStay, ich möchte ein Apartment in Zürich reservieren', 'vom {a} bis {b}', 'ab {a}', '{n} Person(en)'],
@@ -214,6 +235,20 @@
       var parts = [t[0] + ':', (b ? t[1] : t[2]).replace('{a}', a).replace('{b}', b) + ',', t[3].replace('{n}', n) + '.'];
       var url = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(parts.join(' '));
       if (typeof window.gtag === 'function') window.gtag('event', 'whatsapp_quick_request', { persons: n });
+      try { (window.dataLayer = window.dataLayer || []).push({ event: 'whatsapp_quick_request', persons: n }); } catch (e) {}
+      // Keep a copy of the request: WhatsApp itself leaves no trace on the site.
+      try {
+        var body = new URLSearchParams({
+          'form-name': 'whatsapp',
+          anreise: (from && from.value) || '',
+          abreise: (to && to.value) || '',
+          personen: String(n),
+          sprache: document.documentElement.lang || '',
+          nachricht: 'WhatsApp-Schnellanfrage – Gast schreibt per WhatsApp (+41 79 885 02 39)',
+          referrer: ZS_SRC + ' | Formular: ' + location.pathname
+        });
+        fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString(), keepalive: true }).catch(function () {});
+      } catch (e) {}
       var w = window.open(url, '_blank', 'noopener');
       if (!w) location.href = url;
     });
