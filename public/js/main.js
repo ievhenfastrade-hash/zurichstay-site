@@ -254,3 +254,13 @@
     });
   });
 })();
+
+// Phone clicks: tel: links -> GA4 event "phone_call_click" (key event in GA4).
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[href^="tel:"]');
+    if (!a) return;
+    var num = a.getAttribute('href').slice(4);
+    if (typeof window.gtag === 'function') window.gtag('event', 'phone_call_click', { phone_number: num, page_path: location.pathname });
+  }, true);
+})();
