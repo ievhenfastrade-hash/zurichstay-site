@@ -245,7 +245,7 @@
           personen: String(n),
           sprache: document.documentElement.lang || '',
           nachricht: 'WhatsApp-Schnellanfrage – Gast schreibt per WhatsApp (+41 79 885 02 39)',
-          referrer: ZS_SRC + ' | Formular: ' + location.pathname
+          quelle: ZS_SRC + ' | Formular: ' + location.pathname
         });
         fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString(), keepalive: true }).catch(function () {});
       } catch (e) {}
