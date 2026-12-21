@@ -569,9 +569,8 @@ a.area{text-decoration:none}
   .promo-hero-body{max-width:none;padding:32px 36px 36px}
 }
 @media (min-width:1040px){
-  .promo-hero{display:grid;grid-template-columns:1fr 1.25fr;align-items:center;min-height:430px;background:#14171c}
-  .promo-hero img{order:2;height:auto;aspect-ratio:3/2}
-  .promo-hero-body{align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:48px 48px;background:var(--navy)}
+  .promo-hero{display:block;min-height:0}
+  .promo-hero-body{padding:48px 56px}
   .promo-hero h2{font-size:clamp(38px,3.6vw,52px)}
 }
 /* Language dropdown */
